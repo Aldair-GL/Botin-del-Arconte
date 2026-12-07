@@ -1,0 +1,127 @@
+.form {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.etiqueta {
+  font-weight: 700;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.fila input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--tinta-tenue);
+  border-radius: var(--radio);
+  background: var(--papel);
+}
+
+.fila input[aria-invalid="true"] {
+  border: 2px solid var(--sello);
+}
+
+.fila button {
+  padding: var(--e-2) var(--e-4);
+  border: 0;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fila button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.intereses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2) var(--e-4);
+  padding: var(--e-3) var(--e-4);
+  border: 1px dashed var(--linea);
+}
+
+.intereses legend {
+  padding: 0 var(--e-1);
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.intereses label {
+  display: flex;
+  gap: var(--e-2);
+  align-items: center;
+  cursor: pointer;
+}
+
+.intereses input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--tinta);
+}
+
+.mensaje {
+  font-size: var(--t-sm);
+}
+
+.mensaje:empty {
+  display: none;
+}
+
+.mensaje[data-ok="false"] {
+  color: var(--sello);
+  font-weight: 700;
+}
+
+/* páginas de /boletin */
+.pagina {
+  display: grid;
+  gap: var(--e-5);
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: var(--e-5) var(--e-4) 0;
+}
+
+.pagina > h1 {
+  font-size: var(--t-xxl);
+}
+
+.intro {
+  color: var(--tinta-suave);
+}
+
+.aviso {
+  padding: var(--e-3) var(--e-4);
+  border-left: 4px solid var(--etiqueta);
+  background: var(--papel-alto);
+}
+
+.aviso[data-tipo="error"] {
+  border-color: var(--sello);
+  background: var(--sello-fondo);
+}
+
+.tarjeta {
+  display: grid;
+  gap: var(--e-3);
+  justify-items: start;
+  padding: var(--e-5) var(--e-4);
+  border: 1px solid var(--linea);
+  background: var(--papel-alto);
+}
+
+.boton {
+  padding: var(--e-3) var(--e-5);
+  border: 0;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 700;
+  cursor: pointer;
+}

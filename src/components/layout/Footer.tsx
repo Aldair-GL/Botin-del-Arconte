@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { NewsletterForm } from "@/components/newsletter/NewsletterForm";
 import styles from "./Footer.module.css";
 
 export function Footer() {
@@ -20,8 +21,16 @@ export function Footer() {
             <li>
               <Link href="/pedido">Seguir un pedido</Link>
             </li>
+            <li>
+              <Link href="/boletin">El boletín</Link>
+            </li>
           </ul>
         </nav>
+
+        <section className={styles.boletin} aria-labelledby="pie-boletin">
+          <h2 id="pie-boletin">Boletín: poco y sin relleno</h2>
+          <NewsletterForm />
+        </section>
 
         <p className={styles.aviso}>
           Proyecto de demostración hecho para un portafolio. No se vende nada, no se cobra nada y

@@ -37,3 +37,20 @@
 .aviso {
   color: var(--tinta-suave);
 }
+
+.boletin {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.boletin h2 {
+  font-family: var(--f-titular);
+  font-size: var(--t-md);
+}
+
+@media (min-width: 52rem) {
+  .boletin {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+}
