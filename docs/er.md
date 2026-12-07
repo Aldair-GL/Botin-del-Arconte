@@ -71,3 +71,8 @@ Tablas sueltas, sin relaciones: `outbound_emails` (registro de correos enviados 
 - **product_variants / locations / customers → reservations**: qué se reserva, de dónde viene y, si hay cuenta, de quién es.
 - **customers → newsletter_subscribers**: opcional; se puede estar suscrito sin cuenta.
 - **assistant_conversations → assistant_messages**: conversaciones del chat, sin datos personales (se limpian antes de guardar).
+
+## Vistas
+
+- **variant_availability**: por variante, unidades en tienda y almacén, lo que viene de camino, lo apartado en reservas activas y la próxima llegada. La usan el catálogo, la ficha y el panel.
+- **v_catalogo, v_stock, v_estado_pedido, v_pedido_lineas, v_estado_reserva**: lo único que puede leer el asistente (rol `assistant_ro`). Sin nombres, direcciones ni correos; el correo de pedidos y reservas va como sha256 para comprobar «código + correo» sin exponerlo.
