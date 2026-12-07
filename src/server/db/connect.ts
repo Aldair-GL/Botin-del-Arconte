@@ -1,7 +1,7 @@
 // Conexión a Postgres. Dos modos:
 //  - DATABASE_URL=postgres://...  → Neon (o cualquier Postgres) por WebSocket, con transacciones.
 //  - sin DATABASE_URL o "pglite:" → PGlite, un Postgres embebido en ./.data para trabajar en local
-//    sin instalar nada. Solo se permite fuera de producción.
+//    sin instalar nada. En Vercel no se permite: allí siempre tiene que haber DATABASE_URL.
 //
 // Este archivo no lleva "server-only" porque lo usan también los scripts (migrar, seed).
 import { Pool } from "@neondatabase/serverless";
@@ -17,8 +17,9 @@ const LOCAL_DIR = "./.data/pglite";
 
 export function resolveDatabaseUrl(url = process.env.DATABASE_URL): string {
   if (url && !url.startsWith("pglite:")) return url;
-  if (process.env.NODE_ENV === "production" && !process.env.ALLOW_PGLITE) {
-    throw new Error("Falta DATABASE_URL. En producción no se usa la base de datos local.");
+  // `next build` en local también corre con NODE_ENV=production, así que miro VERCEL y no NODE_ENV
+  if (process.env.VERCEL) {
+    throw new Error("Falta DATABASE_URL. En el despliegue no se usa la base de datos local.");
   }
   return url ?? `pglite:${LOCAL_DIR}`;
 }

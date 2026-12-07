@@ -19,13 +19,12 @@ describe("resolveDatabaseUrl", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("usa PGlite en local si no hay DATABASE_URL", () => {
-    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("VERCEL", "");
     expect(resolveDatabaseUrl(undefined)).toMatch(/^pglite:/);
   });
 
-  it("se niega a usar la base local en producción", () => {
-    vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("ALLOW_PGLITE", "");
+  it("se niega a usar la base local en Vercel", () => {
+    vi.stubEnv("VERCEL", "1");
     expect(() => resolveDatabaseUrl(undefined)).toThrow(/DATABASE_URL/);
   });
 

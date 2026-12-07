@@ -8,6 +8,13 @@
       "when": 1796659214238,
       "tag": "0000_inicial",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796659760173,
+      "tag": "0001_vista_disponibilidad",
+      "breakpoints": true
     }
   ]
 }

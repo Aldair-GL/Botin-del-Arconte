@@ -6,6 +6,7 @@ import {
   integer,
   pgEnum,
   pgTable,
+  pgView,
   primaryKey,
   smallint,
   text,
@@ -86,3 +87,40 @@ export const incomingShipments = pgTable(
     check("shipments_different_places", sql`${t.fromLocationId} <> ${t.toLocationId}`),
   ],
 );
+
+// Disponibilidad por variante, en un solo sitio:
+//   on_hand    → lo que hay en tienda y almacén
+//   incoming   → lo que viene de camino
+//   reserved   → lo ya reservado de lo que viene
+// Lo que se puede reservar es incoming - reserved.
+export const variantAvailability = pgView("variant_availability", {
+  variantId: integer("variant_id").notNull(),
+  productId: integer("product_id").notNull(),
+  onHand: integer("on_hand").notNull(),
+  incoming: integer().notNull(),
+  reserved: integer().notNull(),
+  nextArrival: date("next_arrival"),
+}).as(sql`
+  select
+    v.id as variant_id,
+    v.product_id,
+    coalesce((
+      select sum(sl.quantity) from stock_levels sl
+      join locations l on l.id = sl.location_id
+      where sl.variant_id = v.id and l.kind in ('store', 'warehouse')
+    ), 0)::int as on_hand,
+    coalesce((
+      select sum(s.quantity) from incoming_shipments s
+      where s.variant_id = v.id and s.status = 'in_transit'
+    ), 0)::int as incoming,
+    coalesce((
+      select sum(r.quantity) from reservations r
+      where r.variant_id = v.id and r.status in ('active', 'ready')
+    ), 0)::int as reserved,
+    (
+      select min(s.expected_on) from incoming_shipments s
+      where s.variant_id = v.id and s.status = 'in_transit'
+    ) as next_arrival
+  from product_variants v
+  where v.active
+`);
