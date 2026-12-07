@@ -91,7 +91,8 @@ export const incomingShipments = pgTable(
 // Disponibilidad por variante, en un solo sitio:
 //   on_hand    → lo que hay en tienda y almacén
 //   incoming   → lo que viene de camino
-//   reserved   → lo ya reservado de lo que viene
+//   reserved   → lo ya reservado de lo que viene (reservas activas; las "listas" ya
+//                tienen sus unidades apartadas al recibir el envío y no están en stock)
 // Lo que se puede reservar es incoming - reserved.
 export const variantAvailability = pgView("variant_availability", {
   variantId: integer("variant_id").notNull(),
@@ -115,7 +116,7 @@ export const variantAvailability = pgView("variant_availability", {
     ), 0)::int as incoming,
     coalesce((
       select sum(r.quantity) from reservations r
-      where r.variant_id = v.id and r.status in ('active', 'ready')
+      where r.variant_id = v.id and r.status = 'active'
     ), 0)::int as reserved,
     (
       select min(s.expected_on) from incoming_shipments s

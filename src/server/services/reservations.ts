@@ -2,6 +2,7 @@ import "server-only";
 import { getDb } from "@/server/db";
 import { env } from "@/server/env";
 import { DomainError } from "@/server/errors";
+import * as orderRepo from "@/server/repositories/orders";
 import * as repo from "@/server/repositories/reservations";
 import { hashToken, looksLikeToken, newAccessToken, newPublicCode } from "@/server/security/tokens";
 import type { ReservationInput } from "@/server/validation/orders";
@@ -110,7 +111,7 @@ export async function cancelReservationByToken(token: string): Promise<{ code: s
     if (!customerCanCancelReservation(r.status as ReservationStatus)) {
       throw new DomainError("not_allowed", "Esta reserva ya está cerrada.");
     }
-    // no hay stock que devolver: al pasar a cancelada deja de contar en la vista de disponibilidad
+    await releaseHeldUnits(tx, r);
     await repo.setReservationStatus(tx, r.id, "cancelled");
     await repo.insertReservationEvent(tx, {
       reservationId: r.id,
@@ -121,4 +122,16 @@ export async function cancelReservationByToken(token: string): Promise<{ code: s
     });
     return { code: r.code };
   });
+}
+
+// Una reserva "lista" tiene sus unidades apartadas fuera del stock (se apartaron al recibir
+// el envío). Si se cancela o caduca, vuelven al mostrador. Una activa no tiene nada que devolver:
+// simplemente deja de contar en la vista de disponibilidad.
+export async function releaseHeldUnits(
+  tx: orderRepo.Tx,
+  r: { status: string; variantId: number; quantity: number },
+): Promise<void> {
+  if (r.status !== "ready") return;
+  const storeId = await orderRepo.mainStoreId(tx);
+  await orderRepo.returnStock(tx, r.variantId, storeId, r.quantity);
 }

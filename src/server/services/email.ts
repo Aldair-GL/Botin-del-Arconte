@@ -13,7 +13,9 @@ type Email = {
     | "newsletter_confirm"
     | "newsletter_welcome"
     | "account_verify"
-    | "password_reset";
+    | "password_reset"
+    | "order_status"
+    | "reservation_ready";
   subject: string;
   text: string;
   // cabeceras extra (p. ej. List-Unsubscribe en los correos del boletín)

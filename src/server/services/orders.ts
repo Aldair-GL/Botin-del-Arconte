@@ -167,6 +167,11 @@ export async function getCustomerOrder(customerId: string, code: string) {
   return order ? present(order, true) : null;
 }
 
+export async function getOrderForAdmin(code: string) {
+  const order = await repo.findOrderByCode(code);
+  return order ? present(order, true) : null;
+}
+
 type LockedOrder = Awaited<ReturnType<typeof repo.findOrderForUpdate>>;
 
 async function cancelLocked(tx: repo.Tx, order: LockedOrder): Promise<{ code: string }> {
@@ -175,11 +180,7 @@ async function cancelLocked(tx: repo.Tx, order: LockedOrder): Promise<{ code: st
     throw new DomainError("not_allowed", "Este pedido ya ha salido del desván y no se puede cancelar.");
   }
 
-  // las unidades vuelven al mostrador de la tienda
-  const storeId = await repo.mainStoreId(tx);
-  const items = await repo.findOrderItemsForRestock(tx, order.id);
-  for (const item of items) await repo.returnStock(tx, item.variantId, storeId, item.quantity);
-
+  await returnOrderStock(tx, order.id);
   await repo.setOrderStatus(tx, order.id, "cancelled");
   await repo.insertOrderEvent(tx, {
     orderId: order.id,
@@ -199,4 +200,11 @@ export async function resendOrderLink(code: string, email: string): Promise<void
     subject: `Tu pedido ${code}`,
     text: `Alguien (seguramente tú) ha consultado el pedido ${code}. El enlace para gestionarlo está en el correo de confirmación.`,
   });
+}
+
+// Las unidades de un pedido cancelado vuelven al mostrador de la tienda.
+export async function returnOrderStock(tx: repo.Tx, orderId: number): Promise<void> {
+  const storeId = await repo.mainStoreId(tx);
+  const items = await repo.findOrderItemsForRestock(tx, orderId);
+  for (const item of items) await repo.returnStock(tx, item.variantId, storeId, item.quantity);
 }

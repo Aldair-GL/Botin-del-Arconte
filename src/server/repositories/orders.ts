@@ -185,6 +185,19 @@ export async function findOrderByTokenHash(tokenHash: string) {
   return withDetails(await findOrderBy(eq(orders.accessTokenHash, tokenHash)));
 }
 
+export async function findOrderByCode(code: string) {
+  return withDetails(await findOrderBy(eq(orders.code, code)));
+}
+
+export async function findOrderForUpdateByCode(tx: Tx, code: string) {
+  const [row] = await tx
+    .select({ id: orders.id, code: orders.code, status: orders.status, email: orders.email, fullName: orders.fullName })
+    .from(orders)
+    .where(eq(orders.code, code))
+    .for("update");
+  return row ?? null;
+}
+
 // Para "Mis pedidos": el pedido solo sale si es de esa cuenta.
 export async function findOrderByCodeForCustomer(code: string, customerId: string) {
   return withDetails(await findOrderBy(and(eq(orders.code, code), eq(orders.customerId, customerId))!));

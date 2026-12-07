@@ -29,6 +29,13 @@
       "when": 1796662947118,
       "tag": "0003_cuentas",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796665114647,
+      "tag": "0004_reservas_listas",
+      "breakpoints": true
     }
   ]
 }

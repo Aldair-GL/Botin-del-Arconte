@@ -74,9 +74,34 @@ export async function insertReservationEvent(tx: Tx, values: typeof reservationE
   await tx.insert(reservationEvents).values(values);
 }
 
+const lockedColumns = {
+  id: reservations.id,
+  code: reservations.code,
+  status: reservations.status,
+  variantId: reservations.variantId,
+  quantity: reservations.quantity,
+  email: reservations.email,
+  fullName: reservations.fullName,
+};
+
+export async function findReservationForUpdateByCode(tx: Tx, code: string) {
+  const [row] = await tx.select(lockedColumns).from(reservations).where(eq(reservations.code, code)).for("update");
+  return row ?? null;
+}
+
+// Reservas activas de una variante, de la más antigua a la más nueva (así se reparten al llegar el envío).
+export async function lockActiveReservations(tx: Tx, variantId: number) {
+  return tx
+    .select(lockedColumns)
+    .from(reservations)
+    .where(and(eq(reservations.variantId, variantId), eq(reservations.status, "active")))
+    .orderBy(asc(reservations.createdAt), asc(reservations.id))
+    .for("update");
+}
+
 export async function findReservationForUpdate(tx: Tx, tokenHash: string) {
   const [row] = await tx
-    .select({ id: reservations.id, code: reservations.code, status: reservations.status })
+    .select(lockedColumns)
     .from(reservations)
     .where(eq(reservations.accessTokenHash, tokenHash))
     .for("update");

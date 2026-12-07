@@ -48,3 +48,19 @@ export function pickArrival(
   }
   return null;
 }
+
+// Cuando llega un envío: qué reservas activas quedan cubiertas (por orden de llegada y enteras,
+// sin saltarse a nadie) y cuántas unidades sobran para la venta normal.
+export function splitArrival(
+  active: { id: number; quantity: number }[],
+  arrived: number,
+): { readyIds: number[]; held: number; sellable: number } {
+  const readyIds: number[] = [];
+  let held = 0;
+  for (const r of active) {
+    if (held + r.quantity > arrived) break;
+    readyIds.push(r.id);
+    held += r.quantity;
+  }
+  return { readyIds, held, sellable: arrived - held };
+}

@@ -14,7 +14,8 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
     "prepare": "simple-git-hooks",
-    "check:secrets": "node scripts/check-secrets.mjs"
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "admin:hash": "tsx scripts/hash-password.ts"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
