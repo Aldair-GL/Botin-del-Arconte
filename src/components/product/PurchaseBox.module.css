@@ -200,3 +200,17 @@
   font-size: var(--t-sm);
   font-weight: 700;
 }
+
+.deseo button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--t-sm);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.deseo button[aria-pressed="true"] {
+  font-weight: 700;
+  text-decoration: none;
+}

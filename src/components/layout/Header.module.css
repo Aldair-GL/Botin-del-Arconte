@@ -84,8 +84,23 @@
   cursor: pointer;
 }
 
-.carrito {
+.acciones {
   grid-area: carrito;
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.cuenta {
+  font-size: var(--t-sm);
+  font-weight: 700;
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.carrito {
   padding: var(--e-1) var(--e-3);
   border: 1.5px solid var(--tinta);
   font-weight: 700;

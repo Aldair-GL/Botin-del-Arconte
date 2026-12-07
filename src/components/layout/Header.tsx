@@ -2,6 +2,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
 import { getCategoryTree } from "@/server/services/catalog";
+import { AccountLink } from "./AccountLink";
 import { CartLink } from "./CartLink";
 import styles from "./Header.module.css";
 
@@ -26,15 +27,26 @@ export async function Header() {
           <button type="submit">Buscar</button>
         </Form>
 
-        <Suspense
-          fallback={
-            <Link href="/carrito" className={styles.carrito}>
-              Carrito
-            </Link>
-          }
-        >
-          <CartLink className={styles.carrito} />
-        </Suspense>
+        <div className={styles.acciones}>
+          <Suspense
+            fallback={
+              <Link href="/cuenta" className={styles.cuenta}>
+                Cuenta
+              </Link>
+            }
+          >
+            <AccountLink className={styles.cuenta} />
+          </Suspense>
+          <Suspense
+            fallback={
+              <Link href="/carrito" className={styles.carrito}>
+                Carrito
+              </Link>
+            }
+          >
+            <CartLink className={styles.carrito} />
+          </Suspense>
+        </div>
       </div>
 
       <nav aria-label="Secciones" className={styles.pestanas}>

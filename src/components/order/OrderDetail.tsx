@@ -37,7 +37,7 @@ export function OrderDetail({ order, children }: { order: OrderView; children?: 
       )}
 
       <table className={styles.tabla}>
-        <caption className="sr-only">Artículos del pedido</caption>
+        <caption className="visualmente-oculto">Artículos del pedido</caption>
         <thead>
           <tr>
             <th scope="col">Artículo</th>

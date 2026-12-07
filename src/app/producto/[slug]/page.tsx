@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Gallery } from "@/components/product/Gallery";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { PurchaseBox } from "@/components/product/PurchaseBox";
+import { WishButton } from "@/components/product/WishButton";
 import { RarityMark } from "@/components/product/RarityMark";
 import { getProductPage } from "@/server/services/catalog";
 import styles from "./page.module.css";
@@ -81,6 +82,10 @@ async function Ficha({ slug: slugPromise }: { slug: Promise<string> }) {
               availability: v.availability,
             }))}
           />
+
+          <Suspense fallback={null}>
+            <WishButton slug={product.slug} />
+          </Suspense>
 
           <div className={styles.descripcion}>
             <h2>Lo que hay que saber</h2>

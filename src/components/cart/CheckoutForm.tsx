@@ -14,7 +14,7 @@ const FIELDS = [
   { name: "province", label: "Provincia", autoComplete: "address-level1", wide: true },
 ];
 
-export function CheckoutForm() {
+export function CheckoutForm({ initial }: { initial?: Record<string, string> }) {
   const [state, submit, pending] = useActionState(checkoutAction, null);
   const errors = state?.errors ?? {};
 
@@ -35,7 +35,7 @@ export function CheckoutForm() {
                 autoComplete={f.autoComplete}
                 inputMode={f.inputMode}
                 required={!f.optional}
-                defaultValue={state?.values[f.name] ?? ""}
+                defaultValue={state?.values[f.name] ?? initial?.[f.name] ?? ""}
                 aria-invalid={error ? true : undefined}
                 aria-describedby={[error ? `${id}-error` : null, f.hint ? `${id}-hint` : null].filter(Boolean).join(" ") || undefined}
               />
