@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Atkinson_Hyperlegible_Next, Martian_Mono, Young_Serif } from "next/font/google";
+import { AssistantWidget } from "@/components/assistant/AssistantWidget";
 import { AvisoDemo } from "@/components/aviso-demo/AvisoDemo";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { assistantMode, GUIDED_SUGGESTIONS } from "@/server/assistant/service";
 import "./globals.css";
 
 const titular = Young_Serif({
@@ -51,6 +54,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        {/* lee la ruta (para no salir en /admin): con Cache Components eso va dentro de Suspense */}
+        <Suspense fallback={null}>
+          <AssistantWidget mode={assistantMode()} suggestions={GUIDED_SUGGESTIONS} />
+        </Suspense>
       </body>
     </html>
   );

@@ -1,0 +1,193 @@
+/* El mostrador: una nota de papel que sale de la esquina. */
+
+.caja {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.abrir {
+  font: inherit;
+  font-size: var(--t-sm);
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  background: var(--tinta);
+  color: var(--papel);
+  box-shadow: var(--sombra-alzada);
+  cursor: pointer;
+}
+
+.abrir:hover {
+  background: var(--sello);
+  border-color: var(--sello);
+}
+
+.abrir:focus-visible,
+.panel :focus-visible {
+  outline: none;
+  box-shadow: var(--foco);
+}
+
+.panel {
+  width: min(24rem, calc(100vw - 2rem));
+  max-height: min(36rem, calc(100dvh - 6rem));
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: var(--papel-alto);
+  color: var(--tinta);
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-alzada);
+}
+
+.cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cabecera h2 {
+  margin: 0;
+  font-family: var(--f-titular);
+  font-size: var(--t-md);
+  font-weight: 400;
+}
+
+.enlace {
+  font: inherit;
+  font-size: var(--t-xs);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tinta-suave);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.nota {
+  margin: 0;
+  font-size: var(--t-xs);
+  color: var(--tinta-tenue);
+}
+
+.mensajes {
+  flex: 1;
+  min-height: 4rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mensajes li {
+  max-width: 88%;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radio);
+  font-size: var(--t-sm);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.mensajes li[data-de="me"] {
+  align-self: flex-end;
+  background: var(--cinta);
+}
+
+.mensajes li[data-de="shop"] {
+  align-self: flex-start;
+  background: var(--papel);
+  border: 1px solid var(--linea);
+}
+
+.pensando {
+  color: var(--tinta-tenue);
+  font-style: italic;
+}
+
+.sugerencias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.sugerencias button {
+  font: inherit;
+  font-size: var(--t-xs);
+  padding: 0.3rem 0.6rem;
+  border: 1px dashed var(--kraft);
+  border-radius: var(--radio);
+  background: transparent;
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.sugerencias button:hover {
+  background: var(--papel-hondo);
+}
+
+.error {
+  margin: 0;
+  font-size: var(--t-sm);
+  color: var(--sello);
+}
+
+.formulario textarea {
+  width: 100%;
+  font: inherit;
+  font-size: var(--t-sm);
+  padding: 0.5rem;
+  resize: none;
+  border: 1px solid var(--linea);
+  border-radius: var(--radio);
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.4rem;
+}
+
+.contador {
+  font-family: var(--f-numeros);
+  font-size: var(--t-xs);
+  color: var(--tinta-tenue);
+}
+
+.enviar {
+  font: inherit;
+  font-size: var(--t-sm);
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--tinta);
+  border-radius: var(--radio);
+  background: var(--tinta);
+  color: var(--papel);
+  cursor: pointer;
+}
+
+.enviar:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+@media print {
+  .caja {
+    display: none;
+  }
+}
