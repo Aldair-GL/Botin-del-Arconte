@@ -8,6 +8,8 @@ export class DomainError extends Error {
       | "empty_cart"
       | "invalid"
       | "not_allowed"
+      | "unauthorized"
+      | "conflict"
       | "rate_limited",
     message: string,
   ) {
@@ -31,8 +33,11 @@ export function httpStatusFor(err: unknown): number {
       return 429;
     case "not_allowed":
       return 403;
+    case "unauthorized":
+      return 401;
     case "out_of_stock":
     case "empty_cart":
+    case "conflict":
       return 409;
     default:
       return 400;

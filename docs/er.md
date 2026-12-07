@@ -20,6 +20,7 @@ erDiagram
   locations ||--o{ incoming_shipments : "origen / destino"
 
   customers ||--o{ sessions : "inicia"
+  customers ||--o{ account_tokens : "recibe"
   customers ||--o{ addresses : "guarda"
   customers ||--o| wishlists : "tiene"
   wishlists ||--o{ wishlist_items : ""
@@ -58,6 +59,7 @@ Tablas sueltas, sin relaciones: `outbound_emails` (registro de correos enviados 
 - **product_variants ↔ locations (stock_levels)**: cuántas unidades hay de cada variante en cada sitio; nunca negativo.
 - **product_variants → incoming_shipments**: mercancía que viene de la tienda hermana, del almacén o de un proveedor, con fecha estimada; es lo que se puede reservar.
 - **customers → sessions**: sesiones con el hash del token; el admin tiene sesiones sin cliente (`is_admin`).
+- **customers → account_tokens**: enlaces de un solo uso que van por correo (verificar el correo, cambiar la contraseña); solo el hash, con caducidad.
 - **customers → addresses**: direcciones guardadas, como mucho una por defecto (índice único parcial).
 - **customers → wishlists → wishlist_items ← products**: una lista de deseos por cliente.
 - **products → reviews ← customers**: una reseña por cliente y producto; las de invitado no tienen cliente.

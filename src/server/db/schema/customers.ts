@@ -114,3 +114,21 @@ export const reviews = pgTable(
     check("reviews_rating_range", sql`${t.rating} between 1 and 5`),
   ],
 );
+
+export const accountTokenPurpose = pgEnum("account_token_purpose", ["verify_email", "reset_password"]);
+
+// Enlaces de un solo uso que se mandan por correo (verificar el correo, cambiar la contraseña).
+export const accountTokens = pgTable(
+  "account_tokens",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    customerId: uuid("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    purpose: accountTokenPurpose().notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("account_tokens_customer_idx").on(t.customerId, t.purpose)],
+);

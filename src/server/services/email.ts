@@ -11,7 +11,9 @@ type Email = {
     | "order_cancelled"
     | "reservation"
     | "newsletter_confirm"
-    | "newsletter_welcome";
+    | "newsletter_welcome"
+    | "account_verify"
+    | "password_reset";
   subject: string;
   text: string;
   // cabeceras extra (p. ej. List-Unsubscribe en los correos del boletín)
