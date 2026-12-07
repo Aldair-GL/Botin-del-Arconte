@@ -153,3 +153,50 @@
     animation: none;
   }
 }
+
+/* formulario de reserva: una ficha de papel grapada bajo los botones */
+.reserva {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  border: 1px dashed var(--tinta-tenue);
+  background: var(--papel);
+}
+
+.reservaIntro {
+  color: var(--tinta-suave);
+  font-size: var(--t-sm);
+}
+
+.reserva div {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.reserva label {
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.reserva input,
+.reserva select {
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--tinta-tenue);
+  border-radius: var(--radio);
+  background: var(--papel-alto);
+}
+
+.reserva select {
+  justify-self: start;
+  min-width: 5rem;
+}
+
+.reserva [aria-invalid="true"] {
+  border: 2px solid var(--sello);
+}
+
+.error {
+  color: var(--sello);
+  font-size: var(--t-sm);
+  font-weight: 700;
+}

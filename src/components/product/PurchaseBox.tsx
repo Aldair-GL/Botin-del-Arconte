@@ -5,6 +5,7 @@ import { useActionState, useId, useState } from "react";
 import { addToCartAction } from "@/actions/cart";
 import type { Availability } from "@/server/services/availability";
 import { PriceTag } from "./PriceTag";
+import { ReserveForm } from "./ReserveForm";
 import { StockBadge } from "./StockBadge";
 import styles from "./PurchaseBox.module.css";
 
@@ -21,6 +22,7 @@ export type VariantOption = {
 export function PurchaseBox({ variants }: { variants: VariantOption[] }) {
   const initial = variants.find((v) => v.isDefault && v.availability.kind !== "sold_out") ?? variants[0];
   const [selectedId, setSelectedId] = useState(initial?.id);
+  const [reserving, setReserving] = useState(false);
   const [state, add, adding] = useActionState(addToCartAction, null);
   const groupId = useId();
   const selected = variants.find((v) => v.id === selectedId) ?? initial;
@@ -42,7 +44,10 @@ export function PurchaseBox({ variants }: { variants: VariantOption[] }) {
                   name={`variante-${groupId}`}
                   value={v.id}
                   checked={v.id === selected.id}
-                  onChange={() => setSelectedId(v.id)}
+                  onChange={() => {
+                    setSelectedId(v.id);
+                    setReserving(false);
+                  }}
                 />
                 <span>
                   {v.label}
@@ -73,8 +78,8 @@ export function PurchaseBox({ variants }: { variants: VariantOption[] }) {
             </button>
           </form>
         )}
-        {canReserve && (
-          <button type="button" className={styles.reservar} data-variant={selected.id}>
+        {canReserve && !reserving && (
+          <button type="button" className={styles.reservar} onClick={() => setReserving(true)}>
             Reservar con mi correo
           </button>
         )}
@@ -84,6 +89,15 @@ export function PurchaseBox({ variants }: { variants: VariantOption[] }) {
           </p>
         )}
       </div>
+
+      {canReserve && reserving && selected.availability.kind === "reservable" && (
+        <ReserveForm
+          key={selected.id}
+          variantId={selected.id}
+          maxUnits={selected.availability.units}
+          arrives={selected.availability.arrives}
+        />
+      )}
 
       {/* la región "status" no cambia (si se remonta, el lector de pantalla no la anuncia);
           el span lleva "at" de key para que la animación se repita con el mismo mensaje */}

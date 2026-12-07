@@ -49,6 +49,7 @@
   font-family: var(--f-numeros);
   font-size: var(--t-xl);
   letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .cancelado {
