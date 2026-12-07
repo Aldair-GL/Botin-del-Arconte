@@ -95,6 +95,7 @@ export async function CatalogView(props: Props) {
       />
 
       <section className={styles.resultados} aria-labelledby="recuento">
+        <h2 className="visualmente-oculto">Resultados</h2>
         <div className={styles.barra}>
           <p id="recuento" role="status">
             {page.total === 1 ? "1 pieza" : `${page.total} piezas`}

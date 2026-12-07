@@ -290,7 +290,7 @@
 
 @media (min-width: 60rem) {
   .cajones ul {
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
   /* anchos desiguales a propósito */
@@ -304,7 +304,7 @@
 
 .cajon {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: var(--e-1) var(--e-3);
   height: 100%;
   padding: var(--e-4);

@@ -46,6 +46,17 @@
   border: 1px solid var(--linea);
   border-radius: var(--radio);
   box-shadow: var(--sombra-alzada);
+  transform-origin: bottom right;
+  animation: sale var(--dur-media) var(--curva);
+}
+
+/* la nota sale de la esquina; con «reducir movimiento» la duración es 0 */
+@keyframes sale {
+  from {
+    opacity: 0;
+    translate: 0 0.5rem;
+    rotate: -0.6deg;
+  }
 }
 
 .cabecera {

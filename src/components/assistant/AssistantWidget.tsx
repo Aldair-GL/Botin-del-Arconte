@@ -42,6 +42,7 @@ export function AssistantWidget({ mode, suggestions }: { mode: "ai" | "guided"; 
   const panelId = useId();
   const listRef = useRef<HTMLOListElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (conversationId) sessionStorage.setItem(STORAGE, JSON.stringify({ id: conversationId, messages: messages.slice(-30) }));
@@ -105,7 +106,13 @@ export function AssistantWidget({ mode, suggestions }: { mode: "ai" | "guided"; 
   return (
     <div className={styles.caja}>
       {open && (
-        <section id={panelId} className={styles.panel} aria-labelledby={`${panelId}-titulo`} onKeyDown={(e) => e.key === "Escape" && setOpen(false)}>
+        <section id={panelId} className={styles.panel} aria-labelledby={`${panelId}-titulo`} onKeyDown={(e) => {
+            // al cerrar con Escape el foco vuelve al botón, no se pierde en la página
+            if (e.key === "Escape") {
+              setOpen(false);
+              toggleRef.current?.focus();
+            }
+          }}>
           <header className={styles.cabecera}>
             <h2 id={`${panelId}-titulo`}>Pregunta en el mostrador</h2>
             {messages.length > 0 && (
@@ -189,6 +196,7 @@ export function AssistantWidget({ mode, suggestions }: { mode: "ai" | "guided"; 
         </section>
       )}
       <button
+        ref={toggleRef}
         type="button"
         className={styles.abrir}
         aria-expanded={open}
