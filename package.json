@@ -10,6 +10,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=.env.local scripts/migrate.ts",
     "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "db:assistant-role": "tsx --env-file-if-exists=.env.local scripts/assistant-role.ts",
     "db:reset": "tsx --env-file-if-exists=.env.local scripts/reset-local.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",

@@ -15,6 +15,8 @@ const schema = z.object({
   AI_PROVIDER: z.preprocess(empty, z.enum(["gemini", "groq"]).default("gemini")),
   GEMINI_API_KEY: z.preprocess(empty, z.string().optional()),
   GROQ_API_KEY: z.preprocess(empty, z.string().optional()),
+  AI_MODEL: z.preprocess(empty, z.string().max(80).optional()),
+  DATABASE_URL_ASSISTANT: z.preprocess(empty, z.string().optional()),
 });
 
 let cached: z.output<typeof schema> | undefined;
