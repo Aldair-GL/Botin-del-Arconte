@@ -34,6 +34,8 @@ export const metadata: Metadata = {
   },
   description:
     "Tienda de demostración: cartas coleccionables, figuras, merchandising y juegos de mesa de universos inventados. No se vende nada de verdad.",
+  openGraph: { type: "website", locale: "es_ES", siteName: "El Botín del Arconte" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

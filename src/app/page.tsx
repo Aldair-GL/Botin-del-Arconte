@@ -4,7 +4,10 @@ import { PriceTag } from "@/components/product/PriceTag";
 import { ProductCard } from "@/components/product/ProductCard";
 import { RarityMark } from "@/components/product/RarityMark";
 import { StockBadge } from "@/components/product/StockBadge";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { formatShortDate } from "@/lib/format";
+import { siteJsonLd } from "@/lib/json-ld";
+import { env } from "@/server/env";
 import { getHomeData } from "@/server/services/catalog";
 import styles from "./page.module.css";
 
@@ -13,6 +16,7 @@ export default async function Portada() {
 
   return (
     <main id="contenido" className={styles.portada}>
+      <JsonLd data={siteJsonLd(env().NEXT_PUBLIC_SITE_URL)} />
       <h1 className="visualmente-oculto">El Botín del Arconte: cartas, figuras y juegos de mesa</h1>
 
       <section className={styles.mesa} aria-labelledby="pieza">

@@ -7,8 +7,18 @@ import { ProductGrid } from "@/components/product/ProductGrid";
 import { PurchaseBox } from "@/components/product/PurchaseBox";
 import { WishButton } from "@/components/product/WishButton";
 import { RarityMark } from "@/components/product/RarityMark";
-import { getProductPage } from "@/server/services/catalog";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { productJsonLd } from "@/lib/json-ld";
+import { env } from "@/server/env";
+import { getProductPage, getSitemapData } from "@/server/services/catalog";
 import styles from "./page.module.css";
+
+// Las fichas se generan en el build (y se refrescan con la caché del catálogo): así el
+// <head> lleva ya título y descripción, sin esperar a la base de datos.
+export async function generateStaticParams() {
+  const { products } = await getSitemapData();
+  return products.map((p) => ({ slug: p.slug }));
+}
 
 export async function generateMetadata({ params }: PageProps<"/producto/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -17,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/producto/[slug]">
   return {
     title: product.name,
     description: product.summary,
-    openGraph: { images: product.images[0] ? [product.images[0].src] : [] },
+    alternates: { canonical: `/producto/${product.slug}` },
   };
 }
 
@@ -37,6 +47,7 @@ async function Ficha({ slug: slugPromise }: { slug: Promise<string> }) {
 
   return (
     <>
+      <JsonLd data={productJsonLd(product, env().NEXT_PUBLIC_SITE_URL)} />
       <article className={styles.ficha}>
         <div className={styles.galeria}>
           <Gallery images={product.images} rarity={product.rarity} />

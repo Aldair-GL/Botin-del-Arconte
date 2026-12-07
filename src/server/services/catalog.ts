@@ -196,3 +196,11 @@ export async function getArtInfo(slug: string) {
   cacheTag(TAG);
   return repo.findArtInfo(slug);
 }
+
+export async function getSitemapData() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag(TAG);
+  const [productRows, tree] = await Promise.all([repo.findSitemapProducts(), getCategoryTree()]);
+  return { products: productRows, categories: tree.map((c) => c.slug) };
+}

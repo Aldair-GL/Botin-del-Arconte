@@ -273,7 +273,8 @@ export async function findRelatedProducts(
       ),
     )
     .groupBy(products.id, categories.id, universes.id)
-    .orderBy(desc(sameUniverse), desc(sql`${onHand} > 0`), asc(products.id))
+    // sin universo no se ordena por él: Postgres no acepta una constante ("false") en ORDER BY
+    .orderBy(...(universeId ? [desc(sameUniverse)] : []), desc(sql`${onHand} > 0`), asc(products.id))
     .limit(limit);
 }
 
@@ -314,3 +315,12 @@ export async function findArtInfo(slug: string) {
 }
 
 export type ProductListRow = Omit<Awaited<ReturnType<typeof findProducts>>["rows"][number], "total">;
+
+export async function findSitemapProducts() {
+  const db = await getDb();
+  return db
+    .select({ slug: products.slug, updatedAt: products.updatedAt })
+    .from(products)
+    .where(eq(products.status, "active"))
+    .orderBy(asc(products.slug));
+}
