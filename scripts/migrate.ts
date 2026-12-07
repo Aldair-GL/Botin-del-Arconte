@@ -1,5 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { connect, resolveDatabaseUrl } from "../src/server/db/connect";
+import { migrateDb } from "./lib/migrate-db";
 
 async function main() {
   const url = resolveDatabaseUrl();
@@ -8,13 +9,7 @@ async function main() {
   }
 
   const { db, close, kind } = await connect(url);
-  const { migrate } =
-    kind === "pglite"
-      ? await import("drizzle-orm/pglite/migrator")
-      : await import("drizzle-orm/neon-serverless/migrator");
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- los dos migradores esperan su propio tipo de db
-  await migrate(db as any, { migrationsFolder: "./drizzle" });
+  await migrateDb(db, kind);
   console.log(`Migraciones aplicadas (${kind}).`);
   await close();
 }

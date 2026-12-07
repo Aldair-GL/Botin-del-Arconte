@@ -32,7 +32,7 @@ export async function connect(url = resolveDatabaseUrl()): Promise<Connection> {
       import("drizzle-orm/pglite"),
     ]);
     const dir = url.slice("pglite:".length);
-    const client = new PGlite(dir === "memory" ? undefined : dir, { extensions: { pg_trgm } });
+    const client = new PGlite(dir === "memory" ? "memory://" : dir, { extensions: { pg_trgm } });
     return {
       db: drizzle(client, { schema, casing: "snake_case" }) as unknown as Db,
       close: () => client.close(),
