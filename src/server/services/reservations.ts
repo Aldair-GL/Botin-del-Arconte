@@ -11,7 +11,7 @@ import { customerCanCancelReservation, pickArrival, type ReservationStatus } fro
 
 export type PlacedReservation = { code: string; token: string; expectedOn: string };
 
-export async function placeReservation(input: ReservationInput): Promise<PlacedReservation> {
+export async function placeReservation(input: ReservationInput, customerId: string | null = null): Promise<PlacedReservation> {
   const db = await getDb();
   const { token, hash } = newAccessToken();
 
@@ -45,6 +45,7 @@ export async function placeReservation(input: ReservationInput): Promise<PlacedR
         accessTokenHash: hash,
         variantId: variant.id,
         originLocationId: arrival.fromLocationId,
+        customerId,
         email: input.email,
         fullName: input.fullName,
         quantity: input.quantity,

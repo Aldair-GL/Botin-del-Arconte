@@ -3,6 +3,7 @@
 import { updateTag } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getCurrentCustomer } from "@/server/auth/session";
 import { DomainError, publicMessage } from "@/server/errors";
 import { CART_COOKIE } from "@/server/http/cart-cookie";
 import { parseCartId } from "@/server/services/cart";
@@ -29,7 +30,7 @@ export async function checkoutAction(_prev: CheckoutState, formData: FormData): 
   let token: string;
   try {
     await consume("checkout", clientKey(await headers()));
-    ({ token } = await placeOrder(cartId, parsed.data));
+    ({ token } = await placeOrder(cartId, parsed.data, (await getCurrentCustomer())?.id ?? null));
   } catch (err) {
     return { errors: {}, message: publicMessage(err), values };
   }

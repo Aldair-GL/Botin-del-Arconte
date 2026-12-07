@@ -1,5 +1,5 @@
 import "server-only";
-import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, eq, inArray, type SQL, sql } from "drizzle-orm";
 import type { Db } from "@/server/db";
 import { getDb } from "@/server/db";
 import {
@@ -175,7 +175,7 @@ async function withDetails(order: Awaited<ReturnType<typeof findOrderBy>>) {
   return { ...order, items, events };
 }
 
-async function findOrderBy(where: ReturnType<typeof eq>) {
+async function findOrderBy(where: SQL) {
   const db = await getDb();
   const [row] = await db.select(orderColumns).from(orders).where(where).limit(1);
   return row ?? null;
@@ -183,6 +183,20 @@ async function findOrderBy(where: ReturnType<typeof eq>) {
 
 export async function findOrderByTokenHash(tokenHash: string) {
   return withDetails(await findOrderBy(eq(orders.accessTokenHash, tokenHash)));
+}
+
+// Para "Mis pedidos": el pedido solo sale si es de esa cuenta.
+export async function findOrderByCodeForCustomer(code: string, customerId: string) {
+  return withDetails(await findOrderBy(and(eq(orders.code, code), eq(orders.customerId, customerId))!));
+}
+
+export async function findOrderForUpdateByCustomer(tx: Tx, code: string, customerId: string) {
+  const [row] = await tx
+    .select({ id: orders.id, code: orders.code, status: orders.status })
+    .from(orders)
+    .where(and(eq(orders.code, code), eq(orders.customerId, customerId)))
+    .for("update");
+  return row ?? null;
 }
 
 export async function findOrderByCodeAndEmail(code: string, email: string) {

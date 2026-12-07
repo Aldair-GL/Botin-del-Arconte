@@ -3,6 +3,7 @@
 import { updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getCurrentCustomer } from "@/server/auth/session";
 import { DomainError, publicMessage } from "@/server/errors";
 import { clientKey, consume } from "@/server/services/rate-limit";
 import { cancelReservationByToken, placeReservation } from "@/server/services/reservations";
@@ -24,7 +25,7 @@ export async function reserveAction(_prev: ReserveState, formData: FormData): Pr
   let token: string;
   try {
     await consume("reservation", clientKey(await headers()));
-    ({ token } = await placeReservation(parsed.data));
+    ({ token } = await placeReservation(parsed.data, (await getCurrentCustomer())?.id ?? null));
   } catch (err) {
     return { errors: {}, message: publicMessage(err), values };
   }
