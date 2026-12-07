@@ -1,43 +1,16 @@
-.mesa {
-  display: grid;
-  gap: var(--e-5);
+.portada {
   max-width: var(--ancho);
   margin-inline: auto;
-  padding: var(--e-6) var(--e-4);
+  padding: var(--e-5) var(--e-4) 0;
 }
 
-@media (min-width: 52rem) {
-  .mesa {
-    grid-template-columns: 7fr 4fr;
-    align-items: end;
-    padding-block: var(--e-7);
-  }
-}
-
-.nota {
-  position: relative;
-  max-width: 38rem;
-  padding: var(--e-5) var(--e-5) var(--e-5);
-  background: var(--papel-alto);
-  box-shadow: var(--sombra-ficha);
-  rotate: -0.6deg;
-}
-
-/* cinta de carrocero sujetando la nota */
-.nota::before {
-  content: "";
-  position: absolute;
-  top: -0.7rem;
-  left: 2.5rem;
-  width: 6.5rem;
-  height: 1.4rem;
-  background: color-mix(in srgb, var(--cinta) 85%, transparent);
-  rotate: 3deg;
-}
-
-.nota h1 {
-  margin-block: var(--e-2) var(--e-4);
-  font-size: var(--t-xxl);
+.rotulo {
+  font-family: var(--f-numeros);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
 }
 
 .antetitulo {
@@ -48,20 +21,346 @@
   text-transform: uppercase;
 }
 
-.etiqueta {
-  justify-self: start;
-  display: inline-grid;
-  gap: var(--e-1);
-  padding: var(--e-3) var(--e-4) var(--e-3) var(--e-5);
-  background: var(--etiqueta-fondo);
-  color: var(--etiqueta);
-  /* muesca de etiqueta de pistola */
-  clip-path: polygon(0.9rem 0, 100% 0, 100% 100%, 0.9rem 100%, 0 50%);
-  rotate: 2deg;
+/* ── la mesa: nota grande a la izquierda, fichas amontonadas a la derecha ── */
+
+.mesa {
+  display: grid;
+  gap: var(--e-6) var(--e-5);
+}
+
+@media (min-width: 60rem) {
+  .mesa {
+    grid-template-columns: 7fr 5fr;
+    align-items: start;
+  }
+}
+
+.nota {
+  position: relative;
+  display: grid;
+  gap: var(--e-4);
+  padding: var(--e-5) var(--e-4) var(--e-5);
+  background: var(--papel-alto);
+  box-shadow: var(--sombra-alzada);
+  rotate: -0.8deg;
+}
+
+.nota::before {
+  content: "";
+  position: absolute;
+  top: -0.75rem;
+  left: 18%;
+  width: 7rem;
+  height: 1.5rem;
+  background: color-mix(in srgb, var(--cinta) 85%, transparent);
+  rotate: 4deg;
+}
+
+@media (min-width: 40rem) {
+  .nota {
+    grid-template-columns: 5fr 6fr;
+    grid-template-rows: auto 1fr;
+    padding: var(--e-5);
+  }
+
+  .nota .antetitulo {
+    grid-column: 1 / -1;
+  }
+}
+
+.notaImagen {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: var(--papel-hondo);
+  outline: 3px double var(--rareza-epica);
+  outline-offset: 4px;
+}
+
+.notaImagen img {
+  width: 100%;
+  height: 100%;
+}
+
+.notaSello {
+  position: absolute;
+  top: var(--e-2);
+  right: var(--e-2);
+}
+
+.notaTexto {
+  display: grid;
+  align-content: start;
+  gap: var(--e-3);
+}
+
+.notaTexto h2 {
+  font-size: var(--t-xl);
+}
+
+.notaTexto h2 a {
+  text-decoration: none;
+}
+
+.notaTexto h2 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--lampara);
+}
+
+.notaPie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+  margin-top: var(--e-2);
+}
+
+.novedades {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.novedades ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12rem), 1fr));
+  gap: var(--e-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+/* en escritorio las tres fichas se solapan como si alguien las hubiera dejado caer */
+@media (min-width: 60rem) {
+  .novedades {
+    padding-top: var(--e-5);
+  }
+
+  .novedades ul {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 var(--e-4);
+  }
+
+  .novedades li:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 2;
+  }
+
+  .novedades li:nth-child(1) > * {
+    --giro: -2deg;
+  }
+
+  .novedades li:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+    margin: var(--e-6) 0 0 calc(var(--e-2) * -1);
+    z-index: 1;
+  }
+
+  .novedades li:nth-child(2) > * {
+    --giro: 3deg;
+  }
+
+  .novedades li:hover,
+  .novedades li:focus-within {
+    z-index: 4;
+  }
+}
+
+/* ── recibos grapados ── */
+
+.recibos {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-7);
+}
+
+@media (min-width: 52rem) {
+  .recibos {
+    grid-template-columns: 1fr 2.4fr;
+    align-items: start;
+  }
+}
+
+.recibosCabecera {
+  display: grid;
+  gap: var(--e-3);
+  max-width: 26rem;
+}
+
+.recibosCabecera h2 {
+  font-size: var(--t-xl);
+}
+
+.recibosCabecera p {
+  color: var(--tinta-suave);
+}
+
+.tiraRecibos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr));
+  gap: var(--e-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.recibo {
+  position: relative;
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-4) var(--e-3) var(--e-4);
+  background: var(--papel-alto);
+  font-size: var(--t-sm);
+  /* borde dentado de ticket */
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 12px 100%;
+  filter: drop-shadow(0 2px 2px light-dark(#3b2a1222, #00000066));
+}
+
+.recibo:nth-child(even) {
+  rotate: 1.2deg;
+}
+
+.recibo:nth-child(odd) {
+  rotate: -0.8deg;
+}
+
+/* grapa */
+.recibo::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 2.2rem;
+  height: 4px;
+  translate: -50% 0;
+  border: 1.5px solid var(--tinta-tenue);
+  border-bottom: 0;
+}
+
+.reciboFecha {
+  font-family: var(--f-numeros);
+  font-size: var(--t-xs);
+  color: var(--sello);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.recibo h3 {
+  font-size: var(--t-md);
+  line-height: 1.2;
+}
+
+.recibo h3 a {
+  text-decoration: none;
+}
+
+.recibo h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.reciboLinea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-2);
+  padding-top: var(--e-2);
+  border-top: 1px dashed var(--linea);
+  color: var(--tinta-tenue);
+  font-size: var(--t-xs);
+}
+
+/* ── cajones del archivador ── */
+
+.cajones {
+  display: grid;
+  gap: var(--e-4);
+  margin-top: var(--e-7);
+}
+
+.cajones ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--e-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (min-width: 60rem) {
+  .cajones ul {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  /* anchos desiguales a propósito */
+  .cajones li[data-i="0"] { grid-column: span 5; }
+  .cajones li[data-i="1"] { grid-column: span 4; }
+  .cajones li[data-i="2"] { grid-column: span 3; }
+  .cajones li[data-i="3"] { grid-column: span 3; }
+  .cajones li[data-i="4"] { grid-column: span 5; }
+  .cajones li[data-i="5"] { grid-column: span 4; }
+}
+
+.cajon {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e-1) var(--e-3);
+  height: 100%;
+  padding: var(--e-4);
+  border: 1px solid var(--linea);
+  background: linear-gradient(var(--papel-alto), var(--papel-alto)) padding-box;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-rapida),
+    translate var(--dur-rapida) var(--curva);
+}
+
+.cajon:hover {
+  translate: 0 -2px;
+  border-color: var(--kraft);
+}
+
+.cajonNumero {
+  grid-row: span 2;
+  font-family: var(--f-numeros);
+  font-size: var(--t-xl);
+  line-height: 1;
+  color: var(--kraft);
+}
+
+.cajonNombre {
+  font-family: var(--f-titular);
+  font-size: var(--t-lg);
+}
+
+.cajonTexto {
+  color: var(--tinta-suave);
   font-size: var(--t-sm);
 }
 
-.etiqueta .precio {
+/* ── normas ── */
+
+.normas {
+  max-width: 44rem;
+  margin: var(--e-7) 0 0 auto;
+  padding: var(--e-5);
+  border-left: 3px solid var(--sello);
+  background: var(--papel-alto);
+}
+
+.normas h2 {
   font-size: var(--t-xl);
-  color: var(--tinta);
+  margin-bottom: var(--e-4);
+}
+
+.normas ol {
+  display: grid;
+  gap: var(--e-3);
+  padding-left: 1.2em;
+}
+
+.normas li::marker {
+  font-family: var(--f-numeros);
+  color: var(--sello);
 }

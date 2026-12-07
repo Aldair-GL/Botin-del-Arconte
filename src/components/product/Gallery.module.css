@@ -1,0 +1,92 @@
+.galeria {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.principal {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  padding: var(--e-2);
+  background: var(--papel-alto);
+  box-shadow: var(--sombra-alzada);
+  rotate: -0.6deg;
+}
+
+.principal img {
+  width: 100%;
+  height: 100%;
+}
+
+.galeria[data-rarity="rare"] .principal {
+  outline: 1px solid var(--rareza-rara);
+  outline-offset: -6px;
+}
+
+.galeria[data-rarity="epic"] .principal {
+  outline: 3px double var(--rareza-epica);
+  outline-offset: -7px;
+}
+
+/* en la ficha el foil se mueve solo, despacio */
+.galeria[data-rarity="epic"] .principal::after {
+  content: "";
+  position: absolute;
+  inset: var(--e-2);
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    #ffffff50 42%,
+    #b6f0ff40 47%,
+    #ffd6f740 52%,
+    transparent 64%
+  );
+  background-size: 250% 100%;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  animation: foil 6s ease-in-out infinite alternate;
+}
+
+@keyframes foil {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria[data-rarity="epic"] .principal::after {
+    animation: none;
+    background-position: 40% 0;
+  }
+}
+
+.miniaturas {
+  display: flex;
+  gap: var(--e-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.miniaturas button {
+  padding: 3px;
+  border: 1px solid var(--linea);
+  background: var(--papel-alto);
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity var(--dur-rapida);
+}
+
+.miniaturas button[aria-pressed="true"],
+.miniaturas button:hover {
+  opacity: 1;
+  border-color: var(--tinta);
+}
+
+.miniaturas img {
+  width: 4rem;
+  height: 5rem;
+}

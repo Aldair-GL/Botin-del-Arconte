@@ -1,0 +1,42 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: var(--t-xs);
+  color: var(--tinta-suave);
+}
+
+/* el punto no es el único indicador: el texto ya lo dice */
+.badge::before {
+  content: "";
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: var(--etiqueta);
+}
+
+.badge[data-kind="low_stock"]::before {
+  background: var(--lampara);
+  animation: parpadeo 2.4s ease-in-out infinite;
+}
+
+.badge[data-kind="reservable"]::before {
+  background: transparent;
+  border: 1.5px solid var(--tinta-suave);
+}
+
+.badge[data-kind="sold_out"]::before {
+  background: var(--sello);
+}
+
+@keyframes parpadeo {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge[data-kind="low_stock"]::before {
+    animation: none;
+  }
+}

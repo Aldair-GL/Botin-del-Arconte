@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next, Martian_Mono, Young_Serif } from "next/font/google";
 import { AvisoDemo } from "@/components/aviso-demo/AvisoDemo";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
 import "./globals.css";
 
 const titular = Young_Serif({
@@ -46,7 +48,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         <AvisoDemo />
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

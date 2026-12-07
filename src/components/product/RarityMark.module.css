@@ -1,0 +1,24 @@
+/* sello de goma estampado un poco torcido */
+.mark {
+  display: inline-block;
+  padding: 0.15em 0.55em;
+  border: 2px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--f-numeros);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  rotate: -4deg;
+  background: color-mix(in srgb, var(--papel-alto) 88%, transparent);
+}
+
+.mark[data-rarity="rare"] {
+  color: var(--rareza-rara);
+}
+
+.mark[data-rarity="epic"] {
+  color: var(--rareza-epica);
+  border-style: double;
+  border-width: 3px;
+}

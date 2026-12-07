@@ -1,0 +1,39 @@
+.pie {
+  margin-top: var(--e-7);
+  border-top: 1px dashed var(--linea);
+  background: var(--papel-hondo);
+  font-size: var(--t-sm);
+}
+
+.dentro {
+  display: grid;
+  gap: var(--e-4);
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: var(--e-5) var(--e-4) var(--e-6);
+}
+
+@media (min-width: 52rem) {
+  .dentro {
+    grid-template-columns: 2fr 1fr 2fr;
+    align-items: start;
+  }
+}
+
+.firma {
+  font-family: var(--f-titular);
+  font-size: var(--t-lg);
+  line-height: 1.25;
+}
+
+.enlaces {
+  display: grid;
+  gap: var(--e-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.aviso {
+  color: var(--tinta-suave);
+}

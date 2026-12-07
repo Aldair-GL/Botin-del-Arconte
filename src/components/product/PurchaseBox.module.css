@@ -1,0 +1,112 @@
+.caja {
+  display: grid;
+  gap: var(--e-4);
+  padding: var(--e-4);
+  border: 1px solid var(--linea);
+  background: var(--papel-alto);
+}
+
+.variantes {
+  display: grid;
+  gap: var(--e-2);
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.variantes legend {
+  margin-bottom: var(--e-2);
+  font-family: var(--f-numeros);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tinta-suave);
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.opcion {
+  position: relative;
+  cursor: pointer;
+}
+
+.opcion input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.opcion span {
+  display: inline-block;
+  padding: var(--e-2) var(--e-3);
+  border: 1.5px solid var(--linea);
+  background: var(--papel);
+  font-size: var(--t-sm);
+  transition: border-color var(--dur-rapida), background var(--dur-rapida);
+}
+
+.opcion small {
+  color: var(--sello);
+}
+
+.opcion input:checked + span {
+  border-color: var(--tinta);
+  background: var(--etiqueta-fondo);
+  font-weight: 700;
+}
+
+.opcion input:focus-visible + span {
+  box-shadow: var(--foco);
+}
+
+.linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.sku {
+  color: var(--tinta-tenue);
+  font-size: var(--t-xs);
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+
+.comprar,
+.reservar {
+  padding: var(--e-3) var(--e-5);
+  border: 2px solid var(--tinta);
+  font-weight: 700;
+  cursor: pointer;
+  transition: translate var(--dur-rapida) var(--curva), box-shadow var(--dur-rapida);
+}
+
+.comprar {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.reservar {
+  background: transparent;
+}
+
+.comprar:hover,
+.reservar:hover {
+  translate: 0 -2px;
+  box-shadow: 0 3px 0 var(--kraft);
+}
+
+.agotado {
+  color: var(--tinta-suave);
+  font-size: var(--t-sm);
+}

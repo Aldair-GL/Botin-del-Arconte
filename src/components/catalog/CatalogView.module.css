@@ -1,0 +1,136 @@
+.vista {
+  display: grid;
+  gap: var(--e-4) var(--e-5);
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: var(--e-5) var(--e-4) 0;
+}
+
+@media (min-width: 56rem) {
+  .vista {
+    grid-template-columns: 15.5rem 1fr;
+    grid-template-areas:
+      "cabecera cabecera"
+      "filtros resultados";
+  }
+
+  .cabecera {
+    grid-area: cabecera;
+  }
+
+  .resultados {
+    grid-area: resultados;
+  }
+}
+
+.cabecera {
+  display: grid;
+  gap: var(--e-2);
+  max-width: 46rem;
+  padding-bottom: var(--e-3);
+}
+
+.cabecera h1 {
+  font-size: var(--t-xxl);
+}
+
+.cabecera p {
+  color: var(--tinta-suave);
+}
+
+.migas {
+  font-size: var(--t-sm);
+  color: var(--tinta-tenue);
+}
+
+.resultados {
+  display: grid;
+  align-content: start;
+  gap: var(--e-5);
+  min-width: 0;
+}
+
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.barra > p {
+  font-family: var(--f-numeros);
+  font-size: var(--t-sm);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.chips a {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  border: 1px dashed var(--tinta-suave);
+  font-size: var(--t-xs);
+  text-decoration: none;
+}
+
+.chips a:hover {
+  border-style: solid;
+  background: var(--sello-fondo);
+}
+
+.vacio {
+  display: grid;
+  gap: var(--e-3);
+  justify-items: start;
+  max-width: 32rem;
+  padding: var(--e-5);
+  border: 1px dashed var(--linea);
+}
+
+.vacio h2 {
+  font-size: var(--t-xl);
+}
+
+.paginas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-3);
+  font-family: var(--f-numeros);
+  font-size: var(--t-sm);
+}
+
+.paginas ol {
+  display: flex;
+  gap: var(--e-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.paginas ol a,
+.paginas ol span {
+  display: grid;
+  place-items: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  text-decoration: none;
+}
+
+.paginas ol span {
+  background: var(--tinta);
+  color: var(--papel);
+}
+
+.esqueleto {
+  min-height: 60vh;
+  background: repeating-linear-gradient(90deg, var(--papel-hondo) 0 14rem, transparent 14rem 15.25rem);
+  opacity: 0.6;
+}

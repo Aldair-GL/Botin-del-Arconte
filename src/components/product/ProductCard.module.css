@@ -1,0 +1,127 @@
+.ficha {
+  --giro: 0deg;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--papel-alto);
+  box-shadow: var(--sombra-ficha);
+  rotate: var(--giro);
+  transition:
+    rotate var(--dur-media) var(--curva),
+    translate var(--dur-media) var(--curva),
+    box-shadow var(--dur-media) var(--curva);
+}
+
+.ficha:hover,
+.ficha:focus-within {
+  rotate: 0deg;
+  translate: 0 -3px;
+  box-shadow: var(--sombra-alzada);
+}
+
+.ficha[data-rarity="rare"] {
+  outline: 1px solid var(--rareza-rara);
+  outline-offset: -5px;
+}
+
+.ficha[data-rarity="epic"] {
+  outline: 3px double var(--rareza-epica);
+  outline-offset: -6px;
+}
+
+.imagen {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  margin: var(--e-2) var(--e-2) 0;
+  background: var(--papel-hondo);
+}
+
+.imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* foil: solo en las épicas. Un brillo que se mueve al pasar por encima. */
+.ficha[data-rarity="epic"] .imagen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 30%,
+      #ffffff55 42%,
+      #b6f0ff44 47%,
+      #ffd6f744 52%,
+      transparent 64%
+    );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+  transition: background-position 900ms var(--curva);
+}
+
+.ficha[data-rarity="epic"]:hover .imagen::after {
+  background-position: 0 0;
+}
+
+.sello {
+  position: absolute;
+  top: var(--e-2);
+  right: var(--e-2);
+}
+
+.texto {
+  display: grid;
+  align-content: start;
+  gap: var(--e-1);
+  padding: var(--e-3) var(--e-3) var(--e-2);
+}
+
+.origen {
+  color: var(--tinta-tenue);
+  font-family: var(--f-numeros);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nombre {
+  font-size: var(--t-md);
+  line-height: 1.2;
+}
+
+.nombre a {
+  text-decoration: none;
+}
+
+/* toda la ficha es clicable, pero el enlace sigue siendo el título */
+.nombre a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.nombre a:focus-visible {
+  box-shadow: none;
+}
+
+.ficha:has(.nombre a:focus-visible) {
+  box-shadow: var(--foco), var(--sombra-alzada);
+}
+
+.precio {
+  justify-self: end;
+  margin: 0 calc(var(--e-2) * -1) var(--e-3) 0;
+  rotate: -2deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ficha:hover,
+  .ficha:focus-within {
+    translate: none;
+  }
+}

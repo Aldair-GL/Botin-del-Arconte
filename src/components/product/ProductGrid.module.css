@@ -1,0 +1,20 @@
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--e-5) var(--e-3);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 40rem) {
+  .rejilla {
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+  }
+}
+
+/* cada ficha cae en la mesa con su propio ángulo; un patrón de 5 basta para que no se note */
+.rejilla > li:nth-child(5n + 1) > * { --giro: -0.7deg; }
+.rejilla > li:nth-child(5n + 2) > * { --giro: 0.5deg; }
+.rejilla > li:nth-child(5n + 3) > * { --giro: -0.2deg; }
+.rejilla > li:nth-child(5n + 4) > * { --giro: 0.9deg; }
+.rejilla > li:nth-child(5n + 5) > * { --giro: -0.4deg; }

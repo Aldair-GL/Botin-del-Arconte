@@ -41,9 +41,9 @@ for (const file of staged) {
   }
 }
 
-const lint = spawnSync("npx", ["secretlint", "--maskSecrets", ...staged], {
+// llamo al binario con node directamente: sin shell, así los nombres de archivo no se interpretan
+const lint = spawnSync(process.execPath, ["node_modules/secretlint/bin/secretlint.js", "--maskSecrets", ...staged], {
   stdio: "inherit",
-  shell: process.platform === "win32",
 });
 if (lint.status !== 0) problems.push("secretlint ha encontrado algo (mira arriba)");
 
