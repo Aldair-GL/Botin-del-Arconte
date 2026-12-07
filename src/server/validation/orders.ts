@@ -45,3 +45,12 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
   }
   return out;
 }
+
+export const reservationSchema = z.object({
+  variantId: z.coerce.number().int().positive(),
+  quantity: z.coerce.number().int().min(1, "Mínimo 1").max(5, "Máximo 5 por reserva"),
+  fullName: text(80),
+  email: z.string().trim().toLowerCase().pipe(z.email("Ese correo no parece válido").max(120)),
+});
+
+export type ReservationInput = z.output<typeof reservationSchema>;

@@ -14,6 +14,8 @@ export const LIMITS = {
   cart: { limit: 60, windowSeconds: 60 },
   orderLookup: { limit: 10, windowSeconds: 600 },
   orderCancel: { limit: 10, windowSeconds: 600 },
+  reservation: { limit: 5, windowSeconds: 600 },
+  reservationCancel: { limit: 10, windowSeconds: 600 },
 } as const;
 
 const DEV_SALT = "solo-para-desarrollo-cambiame";

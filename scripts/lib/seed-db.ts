@@ -4,6 +4,14 @@ import type { Db } from "../../src/server/db/connect";
 import * as s from "../../src/server/db/schema";
 import { slugify } from "../../src/lib/slug";
 import * as data from "../seed/catalog-data";
+import { newAccessToken, newPublicCode } from "../../src/server/security/tokens";
+
+// gente inventada para las reservas de ejemplo (dominio reservado .test)
+const FAKE_PEOPLE = [
+  ["Marta Ejemplo", "marta@example.test"],
+  ["Iker Pruebas", "iker@example.test"],
+  ["Lucía Demo", "lucia@example.test"],
+] as const;
 
 // PRNG con semilla: así el stock sale igual en cada seed y las capturas no cambian.
 function mulberry32(seed: number) {
@@ -158,13 +166,35 @@ export async function seedDb(db: Db): Promise<void> {
             .insert(s.stockLevels)
             .values({ variantId: variant.id, locationId: loc("DESVAN"), quantity: 0 });
           const from = plan === "pre" ? loc(p.supplier) : rand() < 0.5 ? loc("BOTICA") : loc("ALM-PUERTO");
-          await tx.insert(s.incomingShipments).values({
+          const shipment = {
             variantId: variant.id,
             fromLocationId: from,
             toLocationId: loc("DESVAN"),
             quantity: between(4, 15),
             expectedOn: daysFromNow(plan === "pre" ? between(20, 60) : between(3, 12)),
-          });
+          };
+          await tx.insert(s.incomingShipments).values(shipment);
+
+          // algunas ya tienen gente apuntada (el token se tira: nadie puede abrir estas reservas)
+          if (rand() < 0.4) {
+            const [fullName, email] = FAKE_PEOPLE[between(0, FAKE_PEOPLE.length - 1)];
+            const [r] = await tx
+              .insert(s.reservations)
+              .values({
+                code: newPublicCode("RV"),
+                accessTokenHash: newAccessToken().hash,
+                variantId: variant.id,
+                originLocationId: from,
+                email,
+                fullName,
+                quantity: between(1, 2),
+                expectedOn: shipment.expectedOn,
+              })
+              .returning({ id: s.reservations.id });
+            await tx
+              .insert(s.reservationEvents)
+              .values({ reservationId: r.id, toStatus: "active", actor: "customer", note: "Reserva hecha" });
+          }
         }
       }
     }
