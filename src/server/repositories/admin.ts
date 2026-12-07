@@ -52,7 +52,8 @@ export async function listOrders(status: OrderStatus | null, page: number) {
       email: orders.email,
       totalCents: orders.totalCents,
       createdAt: orders.createdAt,
-      units: sql<number>`(select coalesce(sum(${orderItems.quantity}), 0)::int from ${orderItems} where ${orderItems.orderId} = ${orders.id})`,
+      // con alias y columnas cualificadas: un "id" suelto aquí se resolvería contra la subconsulta
+      units: sql<number>`(select coalesce(sum(oi.quantity), 0)::int from ${orderItems} oi where oi.order_id = "orders"."id")`,
       total: sql<number>`count(*) over ()::int`,
     })
     .from(orders)
@@ -294,7 +295,7 @@ export async function listConversations(page: number) {
       mode: assistantConversations.mode,
       startedAt: assistantConversations.startedAt,
       lastMessageAt: assistantConversations.lastMessageAt,
-      messages: sql<number>`(select count(*)::int from ${assistantMessages} where ${assistantMessages.conversationId} = ${assistantConversations.id})`,
+      messages: sql<number>`(select count(*)::int from ${assistantMessages} m where m.conversation_id = "assistant_conversations"."id")`,
       total: sql<number>`count(*) over ()::int`,
     })
     .from(assistantConversations)

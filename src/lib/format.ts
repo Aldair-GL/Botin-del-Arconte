@@ -23,3 +23,10 @@ const dateTime = new Intl.DateTimeFormat("es-ES", {
 export function formatDateTime(date: Date | string): string {
   return dateTime.format(new Date(date)).replace(".", "");
 }
+
+// "12,50" / "12.5" / "12" → 1250. null si no es un importe válido (lo usa el panel al editar precios).
+export function parseEurosToCents(value: string): number | null {
+  const clean = value.trim().replace(/\s|€/g, "").replace(",", ".");
+  if (!/^\d{1,6}(\.\d{1,2})?$/.test(clean)) return null;
+  return Math.round(Number(clean) * 100);
+}

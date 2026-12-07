@@ -23,6 +23,7 @@ export const LIMITS = {
   register: { limit: 5, windowSeconds: 600 },
   passwordReset: { limit: 5, windowSeconds: 600 },
   account: { limit: 60, windowSeconds: 600 },
+  adminLogin: { limit: 5, windowSeconds: 900 },
 } as const;
 
 const DEV_SALT = "solo-para-desarrollo-cambiame";
