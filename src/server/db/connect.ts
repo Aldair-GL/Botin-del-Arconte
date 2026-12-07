@@ -1,0 +1,48 @@
+// Conexión a Postgres. Dos modos:
+//  - DATABASE_URL=postgres://...  → Neon (o cualquier Postgres) por WebSocket, con transacciones.
+//  - sin DATABASE_URL o "pglite:" → PGlite, un Postgres embebido en ./.data para trabajar en local
+//    sin instalar nada. Solo se permite fuera de producción.
+//
+// Este archivo no lleva "server-only" porque lo usan también los scripts (migrar, seed).
+import { Pool } from "@neondatabase/serverless";
+import type { PgDatabase, PgQueryResultHKT } from "drizzle-orm/pg-core";
+import { drizzle as drizzleNeon } from "drizzle-orm/neon-serverless";
+import * as schema from "./schema";
+
+export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
+
+type Connection = { db: Db; close: () => Promise<void>; kind: "neon" | "pglite" };
+
+const LOCAL_DIR = "./.data/pglite";
+
+export function resolveDatabaseUrl(url = process.env.DATABASE_URL): string {
+  if (url && !url.startsWith("pglite:")) return url;
+  if (process.env.NODE_ENV === "production" && !process.env.ALLOW_PGLITE) {
+    throw new Error("Falta DATABASE_URL. En producción no se usa la base de datos local.");
+  }
+  return url ?? `pglite:${LOCAL_DIR}`;
+}
+
+export async function connect(url = resolveDatabaseUrl()): Promise<Connection> {
+  if (url.startsWith("pglite:")) {
+    const [{ PGlite }, { pg_trgm }, { drizzle }] = await Promise.all([
+      import("@electric-sql/pglite"),
+      import("@electric-sql/pglite/contrib/pg_trgm"),
+      import("drizzle-orm/pglite"),
+    ]);
+    const dir = url.slice("pglite:".length);
+    const client = new PGlite(dir === "memory" ? undefined : dir, { extensions: { pg_trgm } });
+    return {
+      db: drizzle(client, { schema, casing: "snake_case" }) as unknown as Db,
+      close: () => client.close(),
+      kind: "pglite",
+    };
+  }
+
+  const pool = new Pool({ connectionString: url });
+  return {
+    db: drizzleNeon(pool, { schema, casing: "snake_case" }) as unknown as Db,
+    close: () => pool.end(),
+    kind: "neon",
+  };
+}

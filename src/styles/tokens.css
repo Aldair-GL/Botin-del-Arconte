@@ -1,0 +1,83 @@
+/*
+  Tokens del taller. Todo lo que tenga color, tamaño o ritmo sale de aquí.
+  El tema oscuro no es "invertir colores": es la misma mesa con la lámpara encendida.
+*/
+
+:root {
+  color-scheme: light dark;
+
+  /* papel y tinta */
+  --papel: light-dark(#efe6d2, #1b1915);
+  --papel-hondo: light-dark(#e4d8bf, #15130f);
+  --papel-alto: light-dark(#f7f1e3, #24211b);
+  --tinta: light-dark(#1e1c18, #e6dcc6);
+  --tinta-suave: light-dark(#4a443a, #b9ae96);
+  --tinta-tenue: light-dark(#6d6556, #948a75);
+  --linea: light-dark(#cdbf9f, #3a352c);
+
+  /* materiales */
+  --kraft: light-dark(#b8915f, #9a7a4f);
+  --cinta: light-dark(#e9dcb4, #4a4230);
+  --lampara: light-dark(#c98a1e, #e9b85c);
+
+  /* sellos y etiquetas (texto sobre papel con contraste AA) */
+  --sello: light-dark(#a8322a, #e0705f);
+  --sello-fondo: light-dark(#f3d9d3, #3a1d19);
+  --etiqueta: light-dark(#2e5a4c, #8cc2ae);
+  --etiqueta-fondo: light-dark(#d5e4dc, #1d2c27);
+
+  /* rareza */
+  --rareza-comun: var(--tinta-tenue);
+  --rareza-rara: light-dark(#7a6a3a, #d6c38a);
+  --rareza-epica: light-dark(#6b3f8a, #c9a2e6);
+
+  /* tipografía */
+  --f-titular: var(--font-young-serif), "Iowan Old Style", Georgia, serif;
+  --f-texto: var(--font-atkinson), "Segoe UI", system-ui, sans-serif;
+  --f-numeros: var(--font-martian), ui-monospace, "Cascadia Mono", monospace;
+
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-md: 1.0625rem;
+  --t-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --t-xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.6rem);
+  --t-xxl: clamp(2.4rem, 1.6rem + 3.8vw, 4.75rem);
+
+  /* espacio: escala irregular a propósito, la mesa no es una cuadrícula */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.875rem;
+  --e-4: 1.25rem;
+  --e-5: 2rem;
+  --e-6: 3.25rem;
+  --e-7: 5.5rem;
+
+  --ancho: 76rem;
+  --radio: 3px;
+
+  --sombra-ficha: 0 1px 0 light-dark(#0000001a, #00000066),
+    0 6px 14px -8px light-dark(#3b2a1255, #000000aa);
+  --sombra-alzada: 0 2px 0 light-dark(#0000001a, #00000066),
+    0 18px 28px -14px light-dark(#3b2a1266, #000000cc);
+
+  --foco: 0 0 0 2px var(--papel), 0 0 0 4px var(--lampara);
+
+  --dur-rapida: 140ms;
+  --dur-media: 260ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-tema="claro"] {
+  color-scheme: light;
+}
+
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-rapida: 0ms;
+    --dur-media: 0ms;
+  }
+}

@@ -1,0 +1,67 @@
+.mesa {
+  display: grid;
+  gap: var(--e-5);
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: var(--e-6) var(--e-4);
+}
+
+@media (min-width: 52rem) {
+  .mesa {
+    grid-template-columns: 7fr 4fr;
+    align-items: end;
+    padding-block: var(--e-7);
+  }
+}
+
+.nota {
+  position: relative;
+  max-width: 38rem;
+  padding: var(--e-5) var(--e-5) var(--e-5);
+  background: var(--papel-alto);
+  box-shadow: var(--sombra-ficha);
+  rotate: -0.6deg;
+}
+
+/* cinta de carrocero sujetando la nota */
+.nota::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: 2.5rem;
+  width: 6.5rem;
+  height: 1.4rem;
+  background: color-mix(in srgb, var(--cinta) 85%, transparent);
+  rotate: 3deg;
+}
+
+.nota h1 {
+  margin-block: var(--e-2) var(--e-4);
+  font-size: var(--t-xxl);
+}
+
+.antetitulo {
+  color: var(--sello);
+  font-family: var(--f-numeros);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.etiqueta {
+  justify-self: start;
+  display: inline-grid;
+  gap: var(--e-1);
+  padding: var(--e-3) var(--e-4) var(--e-3) var(--e-5);
+  background: var(--etiqueta-fondo);
+  color: var(--etiqueta);
+  /* muesca de etiqueta de pistola */
+  clip-path: polygon(0.9rem 0, 100% 0, 100% 100%, 0.9rem 100%, 0 50%);
+  rotate: 2deg;
+  font-size: var(--t-sm);
+}
+
+.etiqueta .precio {
+  font-size: var(--t-xl);
+  color: var(--tinta);
+}

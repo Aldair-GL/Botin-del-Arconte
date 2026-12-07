@@ -1,0 +1,17 @@
+.aviso {
+  padding: var(--e-2) var(--e-4);
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      var(--cinta) 0 14px,
+      color-mix(in srgb, var(--cinta) 82%, var(--tinta)) 14px 15px
+    );
+  border-bottom: 1px solid var(--linea);
+  color: var(--tinta);
+  font-size: var(--t-xs);
+  text-align: center;
+}
+
+.aviso strong {
+  font-weight: 700;
+}
