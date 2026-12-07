@@ -15,6 +15,13 @@
       "when": 1796659760173,
       "tag": "0001_vista_disponibilidad",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796662420972,
+      "tag": "0002_boletin_confirmacion",
+      "breakpoints": true
     }
   ]
 }

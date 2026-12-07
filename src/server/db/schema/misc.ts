@@ -26,6 +26,8 @@ export const newsletterSubscribers = pgTable(
     customerId: uuid("customer_id").references(() => customers.id, { onDelete: "set null" }),
     status: subscriberStatus().notNull().default("pending"),
     confirmTokenHash: text("confirm_token_hash").unique(),
+    // cuándo se mandó el último enlace de confirmación (caduca a las 48 h)
+    confirmSentAt: timestamp("confirm_sent_at", { withTimezone: true }),
     // slugs de categoría que le interesan; vacío = todo
     interests: text().array().notNull().default(sql`'{}'::text[]`),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),

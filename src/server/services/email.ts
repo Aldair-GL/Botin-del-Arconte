@@ -5,9 +5,17 @@ import { env } from "@/server/env";
 
 type Email = {
   to: string;
-  template: "order_confirmation" | "order_link" | "order_cancelled" | "reservation" | "newsletter_confirm";
+  template:
+    | "order_confirmation"
+    | "order_link"
+    | "order_cancelled"
+    | "reservation"
+    | "newsletter_confirm"
+    | "newsletter_welcome";
   subject: string;
   text: string;
+  // cabeceras extra (p. ej. List-Unsubscribe en los correos del boletín)
+  headers?: Record<string, string>;
 };
 
 // Si hay clave de Resend se manda de verdad; si no, se queda registrado como "simulado".
@@ -24,7 +32,13 @@ export async function sendEmail(email: Email): Promise<"sent" | "simulated" | "f
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: EMAIL_FROM, to: [email.to], subject: email.subject, text: email.text }),
+        body: JSON.stringify({
+          from: EMAIL_FROM,
+          to: [email.to],
+          subject: email.subject,
+          text: email.text,
+          headers: email.headers,
+        }),
         signal: AbortSignal.timeout(8000),
       });
       if (res.ok) {
@@ -38,6 +52,12 @@ export async function sendEmail(email: Email): Promise<"sent" | "simulated" | "f
       status = "failed";
       error = e instanceof Error ? e.message.slice(0, 200) : "error desconocido";
     }
+  }
+
+  // En local, el correo simulado sale por la consola del servidor para poder seguir los
+  // enlaces (confirmar el boletín, etc.). Desplegado nunca: ahí los registros los ve más gente.
+  if (status === "simulated" && !process.env.VERCEL && process.env.NODE_ENV !== "test") {
+    console.info(`\n--- correo simulado para ${email.to}: ${email.subject} ---\n${email.text}\n---\n`);
   }
 
   const db = await getDb();

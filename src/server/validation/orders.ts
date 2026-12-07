@@ -54,3 +54,8 @@ export const reservationSchema = z.object({
 });
 
 export type ReservationInput = z.output<typeof reservationSchema>;
+
+export const newsletterSchema = z.object({
+  email: z.string().trim().toLowerCase().pipe(z.email("Ese correo no parece válido").max(120)),
+  interests: z.array(z.string().regex(/^[a-z0-9-]{1,40}$/)).max(12).default([]),
+});
