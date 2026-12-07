@@ -1,6 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
+import Link from "next/link";
+import { useActionState, useId, useState } from "react";
+import { addToCartAction } from "@/actions/cart";
 import type { Availability } from "@/server/services/availability";
 import { PriceTag } from "./PriceTag";
 import { StockBadge } from "./StockBadge";
@@ -19,6 +21,7 @@ export type VariantOption = {
 export function PurchaseBox({ variants }: { variants: VariantOption[] }) {
   const initial = variants.find((v) => v.isDefault && v.availability.kind !== "sold_out") ?? variants[0];
   const [selectedId, setSelectedId] = useState(initial?.id);
+  const [state, add, adding] = useActionState(addToCartAction, null);
   const groupId = useId();
   const selected = variants.find((v) => v.id === selectedId) ?? initial;
   if (!selected) return null;
@@ -62,9 +65,13 @@ export function PurchaseBox({ variants }: { variants: VariantOption[] }) {
 
       <div className={styles.botones}>
         {canBuy && (
-          <button type="button" className={styles.comprar} data-variant={selected.id}>
-            Añadir al carrito
-          </button>
+          <form action={add}>
+            <input type="hidden" name="variantId" value={selected.id} />
+            <input type="hidden" name="quantity" value="1" />
+            <button type="submit" className={styles.comprar} disabled={adding}>
+              {adding ? "Metiendo en la caja…" : "Añadir al carrito"}
+            </button>
+          </form>
         )}
         {canReserve && (
           <button type="button" className={styles.reservar} data-variant={selected.id}>
@@ -77,6 +84,22 @@ export function PurchaseBox({ variants }: { variants: VariantOption[] }) {
           </p>
         )}
       </div>
+
+      {/* la región "status" no cambia (si se remonta, el lector de pantalla no la anuncia);
+          el span lleva "at" de key para que la animación se repita con el mismo mensaje */}
+      <p className={styles.aviso} role="status">
+        {state && (
+          <span data-ok={state.ok} key={state.at}>
+            {state.message}
+            {state.ok && (
+              <>
+                {" "}
+                <Link href="/carrito">Ver carrito</Link>
+              </>
+            )}
+          </span>
+        )}
+      </p>
     </div>
   );
 }

@@ -110,3 +110,46 @@
   color: var(--tinta-suave);
   font-size: var(--t-sm);
 }
+
+.comprar:disabled {
+  opacity: 0.7;
+  cursor: progress;
+  translate: none;
+}
+
+.aviso:empty {
+  display: none;
+}
+
+.aviso span {
+  display: inline-block;
+  padding: var(--e-2) var(--e-3);
+  font-size: var(--t-sm);
+  animation: sello 380ms var(--curva);
+}
+
+/* el aviso cae como un sello de goma */
+.aviso span[data-ok="true"] {
+  border: 2px solid var(--etiqueta);
+  color: var(--etiqueta);
+  rotate: -1.5deg;
+}
+
+.aviso span[data-ok="false"] {
+  border: 2px solid var(--sello);
+  color: var(--sello);
+}
+
+@keyframes sello {
+  from {
+    opacity: 0;
+    scale: 1.35;
+    rotate: -6deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso span {
+    animation: none;
+  }
+}

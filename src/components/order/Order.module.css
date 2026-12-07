@@ -1,0 +1,222 @@
+.pagina {
+  display: grid;
+  gap: var(--e-5);
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: var(--e-5) var(--e-4) 0;
+}
+
+.pagina > h1 {
+  font-size: var(--t-xxl);
+}
+
+.intro {
+  color: var(--tinta-suave);
+}
+
+.aviso {
+  padding: var(--e-3) var(--e-4);
+  border-left: 4px solid var(--etiqueta);
+  background: var(--papel-alto);
+}
+
+.aviso[data-tipo="error"] {
+  border-color: var(--sello);
+  background: var(--sello-fondo);
+}
+
+.pedido {
+  display: grid;
+  gap: var(--e-5);
+  padding: var(--e-5) var(--e-4);
+  border: 1px solid var(--linea);
+  background: var(--papel-alto);
+}
+
+.cabecera {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.etiqueta {
+  color: var(--tinta-suave);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.codigo {
+  font-family: var(--f-numeros);
+  font-size: var(--t-xl);
+  letter-spacing: 0.06em;
+}
+
+.cancelado {
+  color: var(--sello);
+}
+
+/* los pasos como una fila de sellos: los alcanzados, entintados */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--e-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: paso;
+  font-size: var(--t-xs);
+}
+
+.pasos li {
+  counter-increment: paso;
+  padding: var(--e-2) var(--e-1);
+  border-top: 4px solid var(--papel-hondo);
+  color: var(--tinta-suave);
+  text-align: center;
+}
+
+.pasos li::before {
+  content: counter(paso) ". ";
+}
+
+.pasos li[data-hecho] {
+  border-color: var(--tinta);
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.pasos li[aria-current="step"] {
+  border-color: var(--etiqueta);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--e-2);
+  border-bottom: 1px dashed var(--linea);
+  text-align: left;
+}
+
+.tabla th:last-child,
+.tabla td:last-child,
+.tabla td:nth-child(2) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabla tfoot th {
+  text-align: right;
+  font-weight: 400;
+}
+
+.total th,
+.total td {
+  border-bottom: 0;
+  font-size: var(--t-md);
+  font-weight: 700;
+}
+
+.variante {
+  color: var(--tinta-suave);
+}
+
+.envio address {
+  font-style: normal;
+}
+
+.historial {
+  display: grid;
+  gap: var(--e-2);
+  padding: 0;
+  margin: var(--e-2) 0 0;
+  list-style: none;
+  font-size: var(--t-sm);
+}
+
+.historial li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-1) var(--e-3);
+}
+
+.historial time {
+  min-width: 8rem;
+  color: var(--tinta-suave);
+  font-family: var(--f-numeros);
+}
+
+.cancelar summary {
+  cursor: pointer;
+  color: var(--sello);
+  font-weight: 700;
+}
+
+.cancelar form {
+  display: grid;
+  gap: var(--e-3);
+  justify-items: start;
+  margin-top: var(--e-3);
+}
+
+.boton {
+  padding: var(--e-2) var(--e-4);
+  border: 2px solid var(--sello);
+  background: transparent;
+  color: var(--sello);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.consulta {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-4);
+  border: 1px solid var(--linea);
+}
+
+@media (min-width: 40rem) {
+  .consulta {
+    grid-template-columns: 1fr 1.5fr auto;
+    align-items: end;
+  }
+
+  .consulta > p {
+    grid-column: 1 / -1;
+  }
+}
+
+.consulta div {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.consulta label {
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.consulta input {
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--tinta-tenue);
+  border-radius: var(--radio);
+  background: var(--papel);
+}
+
+.consulta button {
+  padding: var(--e-2) var(--e-4);
+  border: 0;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.error {
+  color: var(--sello);
+  font-weight: 700;
+}

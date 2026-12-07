@@ -1,0 +1,105 @@
+.form {
+  display: grid;
+  gap: var(--e-5);
+}
+
+.datos,
+.pago {
+  display: grid;
+  gap: var(--e-3) var(--e-4);
+  padding: var(--e-4);
+  border: 1px solid var(--linea);
+  background: var(--papel-alto);
+}
+
+@media (min-width: 40rem) {
+  .datos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ancho {
+    grid-column: 1 / -1;
+  }
+}
+
+.form legend {
+  padding: 0 var(--e-2);
+  font-family: var(--f-titular);
+  font-size: var(--t-lg);
+}
+
+.datos > div {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.datos label {
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.datos input {
+  padding: var(--e-2) var(--e-3);
+  border: 1px solid var(--tinta-tenue);
+  border-radius: var(--radio);
+  background: var(--papel);
+}
+
+.datos input[aria-invalid="true"] {
+  border: 2px solid var(--sello);
+}
+
+.pista {
+  color: var(--tinta-suave);
+  font-size: var(--t-xs);
+}
+
+.error {
+  color: var(--sello);
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.pago {
+  border-style: dashed;
+}
+
+.pago p {
+  color: var(--tinta-suave);
+}
+
+.casilla {
+  display: flex;
+  gap: var(--e-2);
+  align-items: flex-start;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.casilla input {
+  margin-top: 0.3em;
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--tinta);
+}
+
+.mensaje {
+  padding: var(--e-3);
+  border-left: 4px solid var(--sello);
+  background: var(--sello-fondo);
+}
+
+.confirmar {
+  justify-self: start;
+  padding: var(--e-3) var(--e-5);
+  border: 0;
+  background: var(--tinta);
+  color: var(--papel);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.confirmar:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}

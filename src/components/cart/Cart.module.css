@@ -1,0 +1,252 @@
+.pagina {
+  display: grid;
+  gap: var(--e-5);
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: var(--e-5) var(--e-4) 0;
+}
+
+@media (min-width: 56rem) {
+  .pagina {
+    grid-template-columns: 1fr 20rem;
+    align-items: start;
+  }
+
+  .pagina > h1,
+  .pagina > .intro {
+    grid-column: 1 / -1;
+  }
+}
+
+.pagina > h1 {
+  font-size: var(--t-xxl);
+}
+
+.intro {
+  color: var(--tinta-suave);
+  max-width: 40rem;
+}
+
+.lineas {
+  display: grid;
+  gap: var(--e-3);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.linea {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: var(--e-2) var(--e-4);
+  padding: var(--e-3);
+  border-bottom: 1px dashed var(--linea);
+  background: var(--papel-alto);
+}
+
+@media (min-width: 40rem) {
+  .linea {
+    grid-template-columns: 5.5rem 1fr auto;
+    align-items: center;
+  }
+}
+
+.linea img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linea);
+}
+
+.lineaTexto {
+  display: grid;
+  gap: var(--e-1);
+}
+
+.lineaTexto a {
+  font-family: var(--f-titular);
+  font-size: var(--t-md);
+  text-decoration: none;
+}
+
+.variante {
+  color: var(--tinta-suave);
+  font-size: var(--t-sm);
+}
+
+.problema {
+  color: var(--sello);
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.lineaPrecio {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+
+@media (min-width: 40rem) {
+  .lineaPrecio {
+    grid-column: 3;
+    justify-content: end;
+  }
+}
+
+.importe {
+  min-width: 6rem;
+  text-align: right;
+  font-family: var(--f-numeros);
+}
+
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--e-3);
+}
+
+.cantidad {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--tinta);
+}
+
+.cantidad button {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  background: transparent;
+  font-size: var(--t-lg);
+  cursor: pointer;
+}
+
+.cantidad button:disabled {
+  color: var(--linea);
+  cursor: not-allowed;
+}
+
+.cantidad span {
+  min-width: 2rem;
+  text-align: center;
+}
+
+.quitar {
+  border: 0;
+  background: none;
+  color: var(--tinta-suave);
+  text-decoration: underline;
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+
+.error {
+  flex-basis: 100%;
+  color: var(--sello);
+  font-size: var(--t-sm);
+}
+
+/* tique de caja */
+.tique {
+  position: relative;
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-5) var(--e-4) var(--e-5);
+  background: var(--papel-alto);
+  font-family: var(--f-numeros);
+  font-size: var(--t-sm);
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
+  filter: drop-shadow(0 3px 4px light-dark(#3b2a1222, #00000088));
+}
+
+@media (min-width: 56rem) {
+  .tique {
+    position: sticky;
+    top: var(--e-4);
+    rotate: 0.6deg;
+  }
+}
+
+.tiqueCabecera {
+  padding-bottom: var(--e-2);
+  border-bottom: 1px dashed var(--tinta-tenue);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: var(--t-xs);
+}
+
+.tique dl {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.tique dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--e-3);
+}
+
+.tique dd {
+  margin: 0;
+}
+
+.total {
+  padding-top: var(--e-2);
+  border-top: 1px dashed var(--tinta-tenue);
+  font-size: var(--t-lg);
+  font-weight: 700;
+}
+
+.envio {
+  display: grid;
+  gap: var(--e-2);
+  font-family: var(--f-texto);
+}
+
+.barra {
+  height: 6px;
+  background: var(--papel-hondo);
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: var(--etiqueta);
+  transition: width var(--dur-media) var(--curva);
+}
+
+.simulado {
+  color: var(--sello);
+  font-size: var(--t-xs);
+  text-align: center;
+}
+
+.boton {
+  display: block;
+  padding: var(--e-3);
+  border: 0;
+  background: var(--tinta);
+  color: var(--papel);
+  font-family: var(--f-texto);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.vacio {
+  display: grid;
+  gap: var(--e-3);
+  justify-items: start;
+  padding: var(--e-5);
+  border: 1px dashed var(--linea);
+}
