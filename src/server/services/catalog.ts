@@ -34,6 +34,7 @@ export type ProductCardData = {
   summary: string;
   rarity: repo.Rarity;
   categoryName: string;
+  section: string;
   universeName: string | null;
   priceCents: number;
   hasPriceRange: boolean;
@@ -49,6 +50,7 @@ function toCard(row: ProductListRow): ProductCardData {
     summary: row.summary,
     rarity: row.rarity,
     categoryName: row.categoryName,
+    section: row.section,
     universeName: row.universeName,
     priceCents: row.minPriceCents,
     hasPriceRange: row.maxPriceCents > row.minPriceCents,
@@ -170,6 +172,21 @@ export async function getProductPage(slug: string) {
 
 export type ProductPageData = NonNullable<Awaited<ReturnType<typeof getProductPage>>>;
 
+// Lo más nuevo, pero repartido: una de cada sección por turno, para que la portada
+// no salgan ocho fundas seguidas cuando llega un envío de accesorios.
+function mixSections(cards: ProductCardData[], limit: number) {
+  const queues = new Map<string, ProductCardData[]>();
+  for (const c of cards) queues.set(c.section, [...(queues.get(c.section) ?? []), c]);
+  const out: ProductCardData[] = [];
+  while (out.length < limit && [...queues.values()].some((q) => q.length)) {
+    for (const q of queues.values()) {
+      const next = q.shift();
+      if (next && out.length < limit) out.push(next);
+    }
+  }
+  return out;
+}
+
 export async function getHomeData() {
   "use cache";
   cacheLife("minutes");
@@ -177,14 +194,14 @@ export async function getHomeData() {
 
   const [featured, novelties, upcoming, tree] = await Promise.all([
     repo.findProducts({ rarities: ["epic"], availability: "in_stock" }, "featured", { limit: 1, offset: 0 }),
-    repo.findProducts({ tagSlugs: ["novedad"], availability: "in_stock" }, "featured", { limit: 2, offset: 0 }),
+    repo.findProducts({ availability: "in_stock" }, "newest", { limit: 40, offset: 0 }),
     repo.findUpcomingReservables(4),
     getCategoryTree(),
   ]);
 
   return {
     featured: featured.rows[0] ? { ...toCard(featured.rows[0]), summaryLong: featured.rows[0].summary } : null,
-    novelties: novelties.rows.map(toCard),
+    novelties: mixSections(novelties.rows.map(toCard), 8),
     upcoming: upcoming.map(toCard),
     categories: tree,
   };

@@ -36,6 +36,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // 50 para las fotos de fondo (van tapadas por un degradado oscuro), 75 para el resto
+  images: { qualities: [50, 75] },
   // PGlite carga su WASM y sus extensiones desde su propia carpeta; si Next lo empaqueta, no las encuentra
   serverExternalPackages: ["@electric-sql/pglite", "@node-rs/argon2"],
   async headers() {
