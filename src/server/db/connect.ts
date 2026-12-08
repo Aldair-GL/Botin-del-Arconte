@@ -41,6 +41,12 @@ export async function connect(url = resolveDatabaseUrl()): Promise<Connection> {
   }
 
   const pool = new Pool({ connectionString: url });
+  // Si una conexión que estaba parada se cae (Neon duerme la base, se corta la red…), el Pool
+  // emite "error". Sin nadie escuchando, Node lo trata como excepción no capturada y tumba
+  // el proceso. Basta con apuntarlo: la siguiente consulta abre otra conexión.
+  pool.on("error", (err: Error) => {
+    console.error("[db] conexión caída:", err.message);
+  });
   return {
     db: drizzleNeon(pool, { schema, casing: "snake_case" }) as unknown as Db,
     close: () => pool.end(),
