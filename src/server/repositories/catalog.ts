@@ -309,6 +309,7 @@ export async function findArtInfo(slug: string) {
       categorySlug: categories.slug,
       topCategorySlug: parent,
       accent: universes.accent,
+      universeSlug: universes.slug,
     })
     .from(products)
     .innerJoin(categories, eq(categories.id, products.categoryId))

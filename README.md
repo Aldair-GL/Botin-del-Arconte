@@ -48,7 +48,7 @@ La quise hacer como me gustaría que fuera la tienda de mi barrio si abriera de 
 
 - **Neón por sección.** Cada categoría tiene su color (cartas violeta, figuras naranja, anime rosa, videojuegos verde, mesa amarillo, accesorios azul) y todo lo que pertenece a ella lo hereda con una sola variable CSS: `data-seccion="figuras"` y listo.
 - **Cartas holográficas.** Las fichas se inclinan hacia el ratón y las raras y épicas llevan un brillo que sigue al puntero. Es CSS con cuatro variables que actualiza un componente de 40 líneas; sin librerías.
-- **Arte propio en SVG.** Las imágenes de producto no son fotos: se dibujan en el servidor a partir del nombre de cada producto (misma entrada, mismo dibujo). Así el catálogo tiene 50 ilustraciones distintas sin usar imágenes de nadie.
+- **Arte propio en SVG.** Las imágenes de producto no son fotos: se dibujan en el servidor según lo que es cada cosa (un sobre, una caja de juego, una carta con su marco por rareza, una figura en su peana, un vinilo, unos dados…) y llevan impreso el arte de su universo inventado. Misma entrada, mismo dibujo, y ni una imagen de nadie.
 - **Fotos con licencia libre** para el ambiente, elegidas sin marcas ni personajes reconocibles. [Créditos](docs/creditos-fotos.md).
 - **Accesible.** Navegable con teclado, foco visible, regiones `aria-live` donde cambia algo y todas las animaciones se paran con `prefers-reduced-motion`.
 

@@ -16,6 +16,7 @@ export async function GET(_req: Request, ctx: RouteContext<"/arte/[slug]/[imagen
     categorySlug: info.categorySlug,
     rarity: info.rarity,
     accent: info.accent,
+    universeSlug: info.universeSlug,
     view: match[1] === "2" ? 2 : 1,
   });
 
