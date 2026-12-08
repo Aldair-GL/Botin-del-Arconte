@@ -13,20 +13,24 @@
   height: 0.55em;
   border-radius: 50%;
   background: var(--etiqueta);
+  box-shadow: 0 0 8px var(--etiqueta);
 }
 
 .badge[data-kind="low_stock"]::before {
   background: var(--lampara);
+  box-shadow: 0 0 8px var(--lampara);
   animation: parpadeo 2.4s ease-in-out infinite;
 }
 
 .badge[data-kind="reservable"]::before {
   background: transparent;
-  border: 1.5px solid var(--tinta-suave);
+  border: 1.5px solid var(--neon-accesorios);
+  box-shadow: none;
 }
 
 .badge[data-kind="sold_out"]::before {
   background: var(--sello);
+  box-shadow: none;
 }
 
 @keyframes parpadeo {

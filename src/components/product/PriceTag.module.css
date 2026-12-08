@@ -1,27 +1,32 @@
+/* el precio va en una pastilla clara: es lo que más tiene que verse */
 .tag {
   display: inline-flex;
   align-items: baseline;
-  gap: 0.4em;
-  padding: 0.3em 0.7em 0.3em 1.15em;
-  background: var(--etiqueta-fondo);
-  color: var(--tinta);
-  clip-path: polygon(0.6em 0, 100% 0, 100% 100%, 0.6em 100%, 0 50%);
+  gap: 0.45em;
+  padding: 0.3em 0.75em;
+  border-radius: 8px;
+  background: var(--tinta);
+  color: #0d0b14;
   font-size: var(--t-sm);
+  font-weight: 700;
   white-space: nowrap;
 }
 
 .tag[data-size="lg"] {
   font-size: var(--t-lg);
-  padding: 0.35em 0.9em 0.35em 1.4em;
+  padding: 0.35em 0.85em;
+  border-radius: 12px;
 }
 
 .from {
-  color: var(--etiqueta);
-  font-size: 0.75em;
+  color: #4a4360;
+  font-size: 0.72em;
+  font-weight: 400;
 }
 
 .before {
-  color: var(--sello);
+  color: #b0203f;
   font-family: var(--f-numeros);
-  font-size: 0.75em;
+  font-size: 0.72em;
+  font-weight: 400;
 }

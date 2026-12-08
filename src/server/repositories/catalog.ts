@@ -38,6 +38,9 @@ const cover = sql<string | null>`(
   select pi.src from ${productImages} pi where pi.product_id = ${products.id} order by pi.position limit 1
 )`;
 
+// la sección es la categoría de arriba del todo (cartas, figuras…); da el color de la ficha
+const section = sql<string>`coalesce((select c2.slug from ${categories} c2 where c2.id = ${categories.parentId}), ${categories.slug})`;
+
 const listColumns = {
   id: products.id,
   slug: products.slug,
@@ -46,6 +49,7 @@ const listColumns = {
   rarity: products.rarity,
   categorySlug: categories.slug,
   categoryName: categories.name,
+  section,
   universeSlug: universes.slug,
   universeName: universes.name,
   minPriceCents: minPrice,

@@ -1,24 +1,22 @@
-/* sello de goma estampado un poco torcido */
+/* chapa de rareza: la rara con luz azul, la épica con el arcoíris holográfico */
 .mark {
   display: inline-block;
-  padding: 0.15em 0.55em;
-  border: 2px solid currentColor;
-  border-radius: 2px;
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
   font-family: var(--f-numeros);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  rotate: -4deg;
-  background: color-mix(in srgb, var(--papel-alto) 88%, transparent);
+  color: #0d0b14;
+  box-shadow: 0 4px 14px -4px #000000aa;
 }
 
 .mark[data-rarity="rare"] {
-  color: var(--rareza-rara);
+  background: var(--rareza-rara);
 }
 
 .mark[data-rarity="epic"] {
-  color: var(--rareza-epica);
-  border-style: double;
-  border-width: 3px;
+  background: var(--holo);
+  background-size: 200% 100%;
 }

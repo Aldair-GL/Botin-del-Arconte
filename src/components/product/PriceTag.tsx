@@ -8,7 +8,7 @@ type Props = {
   size?: "sm" | "lg";
 };
 
-// Etiqueta de pistola de precios, con su muesca.
+// Pastilla clara con el precio (y el de antes tachado si hay rebaja).
 export function PriceTag({ cents, compareAtCents, from = false, size = "sm" }: Props) {
   return (
     <span className={styles.tag} data-size={size}>
