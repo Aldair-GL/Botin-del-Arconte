@@ -73,7 +73,7 @@ export default function LegalPage() {
           <p>
             Las fotografías de ambiente tienen licencia libre y sus autores
             están en los{" "}
-            <a href="https://github.com/Aldair-GL/botin-del-arconte/blob/main/docs/creditos-fotos.md">
+            <a href="https://github.com/Aldair-GL/Botin-del-Arconte/blob/main/docs/creditos-fotos.md">
               créditos
             </a>
             . Las ilustraciones de producto se generan en el propio servidor.
