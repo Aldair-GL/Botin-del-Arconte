@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Atkinson_Hyperlegible_Next, Martian_Mono, Young_Serif } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Martian_Mono, Unbounded } from "next/font/google";
 import { AssistantWidget } from "@/components/assistant/AssistantWidget";
 import { AvisoDemo } from "@/components/aviso-demo/AvisoDemo";
 import { Footer } from "@/components/layout/Footer";
@@ -8,10 +8,9 @@ import { Header } from "@/components/layout/Header";
 import { assistantMode, GUIDED_SUGGESTIONS } from "@/server/assistant/service";
 import "./globals.css";
 
-const titular = Young_Serif({
-  variable: "--font-young-serif",
+const titular = Unbounded({
+  variable: "--font-unbounded",
   subsets: ["latin"],
-  weight: "400",
 });
 
 const texto = Atkinson_Hyperlegible_Next({
@@ -39,10 +38,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#efe6d2" },
-    { media: "(prefers-color-scheme: dark)", color: "#1b1915" },
-  ],
+  themeColor: "#0d0b14",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

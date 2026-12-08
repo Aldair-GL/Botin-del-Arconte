@@ -72,11 +72,12 @@
   justify-self: start;
   padding: var(--e-2) var(--e-4);
   border: 0;
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--neon);
+  color: #0d0b14;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
+  border-radius: 999px;
 }
 
 .peligro {
@@ -120,8 +121,10 @@
 }
 
 .pestanas a[aria-current="page"] {
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--neon);
+  color: #0d0b14;
+  border-radius: 999px;
+  font-weight: 700;
 }
 
 .bloque {

@@ -1,49 +1,67 @@
 /*
-  Tokens del taller. Todo lo que tenga color, tamaño o ritmo sale de aquí.
-  El tema oscuro no es "invertir colores": es la misma mesa con la lámpara encendida.
+  Tokens de la tienda. Todo lo que tenga color, tamaño o ritmo sale de aquí.
+  Es un salón recreativo de noche: fondo casi negro con un punto de violeta,
+  y cada sección con su luz de neón (--neon la pone cada componente según la sección).
 */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  /* papel y tinta */
-  --papel: light-dark(#efe6d2, #1b1915);
-  --papel-hondo: light-dark(#e4d8bf, #15130f);
-  --papel-alto: light-dark(#f7f1e3, #24211b);
-  --tinta: light-dark(#1e1c18, #e6dcc6);
-  --tinta-suave: light-dark(#4a443a, #b9ae96);
-  --tinta-tenue: light-dark(#6d6556, #948a75);
-  --linea: light-dark(#cdbf9f, #3a352c);
+  /* la noche */
+  --papel: #0d0b14;
+  --papel-hondo: #08070d;
+  --papel-alto: #17142a;
+  --papel-cima: #221d3b;
+  --tinta: #f4f0fb;
+  --tinta-suave: #c9c1dc;
+  --tinta-tenue: #9d94b6;
+  --linea: #2e2847;
+  --linea-viva: #4a3f73;
 
-  /* materiales */
-  --kraft: light-dark(#b8915f, #9a7a4f);
-  --cinta: light-dark(#e9dcb4, #4a4230);
-  --lampara: light-dark(#c98a1e, #e9b85c);
+  /* luces */
+  --lampara: #ffd23d;
+  --sello: #ff5c7a;
+  --sello-fondo: #3b1222;
+  --etiqueta: #4dffb5;
+  --etiqueta-fondo: #0f3326;
+  --kraft: #ff8a3d;
+  --cinta: #3a2f66;
 
-  /* sellos y etiquetas (texto sobre papel con contraste AA) */
-  --sello: light-dark(#a8322a, #e0705f);
-  --sello-fondo: light-dark(#f3d9d3, #3a1d19);
-  --etiqueta: light-dark(#2e5a4c, #8cc2ae);
-  --etiqueta-fondo: light-dark(#d5e4dc, #1d2c27);
+  /* neón por sección (los nombres son los slugs de las categorías) */
+  --neon-cartas: #b57bff;
+  --neon-figuras: #ff8a3d;
+  --neon-merch-anime: #ff4fa3;
+  --neon-videojuegos: #4dff9e;
+  --neon-juegos-de-mesa: #ffd23d;
+  --neon-accesorios: #3dd8ff;
+  --neon: var(--lampara);
 
   /* rareza */
   --rareza-comun: var(--tinta-tenue);
-  --rareza-rara: light-dark(#7a6a3a, #d6c38a);
-  --rareza-epica: light-dark(#6b3f8a, #c9a2e6);
+  --rareza-rara: #5ad1ff;
+  --rareza-epica: #e09bff;
+  --holo: linear-gradient(
+    115deg,
+    #ff4fa3 0%,
+    #ffd23d 20%,
+    #4dff9e 40%,
+    #3dd8ff 60%,
+    #b57bff 80%,
+    #ff4fa3 100%
+  );
 
   /* tipografía */
-  --f-titular: var(--font-young-serif), "Iowan Old Style", Georgia, serif;
+  --f-titular: var(--font-unbounded), "Arial Black", system-ui, sans-serif;
   --f-texto: var(--font-atkinson), "Segoe UI", system-ui, sans-serif;
   --f-numeros: var(--font-martian), ui-monospace, "Cascadia Mono", monospace;
 
   --t-xs: 0.8125rem;
   --t-sm: 0.9375rem;
   --t-md: 1.0625rem;
-  --t-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --t-xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.6rem);
-  --t-xxl: clamp(2.4rem, 1.6rem + 3.8vw, 4.75rem);
+  --t-lg: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+  --t-xl: clamp(1.6rem, 1.25rem + 1.6vw, 2.4rem);
+  --t-xxl: clamp(2.3rem, 1.4rem + 4.2vw, 5rem);
 
-  /* espacio: escala irregular a propósito, la mesa no es una cuadrícula */
   --e-1: 0.25rem;
   --e-2: 0.5rem;
   --e-3: 0.875rem;
@@ -52,28 +70,30 @@
   --e-6: 3.25rem;
   --e-7: 5.5rem;
 
-  --ancho: 76rem;
-  --radio: 3px;
+  --ancho: 80rem;
+  --radio: 10px;
+  --radio-g: 18px;
 
-  --sombra-ficha: 0 1px 0 light-dark(#0000001a, #00000066),
-    0 6px 14px -8px light-dark(#3b2a1255, #000000aa);
-  --sombra-alzada: 0 2px 0 light-dark(#0000001a, #00000066),
-    0 18px 28px -14px light-dark(#3b2a1266, #000000cc);
+  --sombra-ficha: 0 1px 0 #ffffff0a inset, 0 10px 24px -12px #000000cc;
+  --sombra-alzada: 0 1px 0 #ffffff14 inset, 0 22px 40px -18px #000000ee;
+  --brillo: 0 0 0 1px color-mix(in srgb, var(--neon) 70%, transparent),
+    0 0 24px -4px color-mix(in srgb, var(--neon) 55%, transparent);
 
   --foco: 0 0 0 2px var(--papel), 0 0 0 4px var(--lampara);
 
   --dur-rapida: 140ms;
   --dur-media: 260ms;
   --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --rebote: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-:root[data-tema="claro"] {
-  color-scheme: light;
-}
-
-:root[data-tema="oscuro"] {
-  color-scheme: dark;
-}
+/* cualquier bloque marcado con data-seccion enciende su neón */
+[data-seccion="cartas"] { --neon: var(--neon-cartas); }
+[data-seccion="figuras"] { --neon: var(--neon-figuras); }
+[data-seccion="merch-anime"] { --neon: var(--neon-merch-anime); }
+[data-seccion="videojuegos"] { --neon: var(--neon-videojuegos); }
+[data-seccion="juegos-de-mesa"] { --neon: var(--neon-juegos-de-mesa); }
+[data-seccion="accesorios"] { --neon: var(--neon-accesorios); }
 
 @media (prefers-reduced-motion: reduce) {
   :root {

@@ -14,8 +14,8 @@ export async function Header() {
       <div className={styles.fila}>
         <Link href="/" className={styles.marca}>
           <Sello />
-          <span>
-            El Botín <em>del</em> Arconte
+          <span className={styles.marcaTexto}>
+            El Botín <em>del Arconte</em>
           </span>
         </Link>
 
@@ -52,7 +52,7 @@ export async function Header() {
       <nav aria-label="Secciones" className={styles.pestanas}>
         <ul role="list">
           {categories.map((c) => (
-            <li key={c.slug}>
+            <li key={c.slug} data-seccion={c.slug}>
               <Link href={`/tienda/${c.slug}`}>{c.name}</Link>
             </li>
           ))}
@@ -62,14 +62,25 @@ export async function Header() {
   );
 }
 
+// un d20 visto de frente: el hexágono con su triángulo dentro
 function Sello() {
   return (
     <svg className={styles.sello} viewBox="0 0 40 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="sello-holo" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ff4fa3" />
+          <stop offset=".5" stopColor="#b57bff" />
+          <stop offset="1" stopColor="#3dd8ff" />
+        </linearGradient>
+      </defs>
+      <path d="M20 2.5 35.2 11.2v17.6L20 37.5 4.8 28.8V11.2z" fill="url(#sello-holo)" />
       <path
-        d="M20 2c4 1 6 4 10 4s6 4 6 8-2 6-1 10-2 8-6 9-6 5-9 5-6-3-10-4-5-5-6-9 1-6 0-10 3-8 7-9 5-4 9-4z"
-        fill="var(--sello)"
+        d="M20 9.5 29.5 26h-19zM20 9.5 4.8 11.2M20 9.5l15.2 1.7M10.5 26l-5.7 2.8M29.5 26l5.7 2.8M10.5 26 20 37.5 29.5 26"
+        stroke="#0d0b14"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+        fill="none"
       />
-      <path d="M13 28 20 11l7 17M15.5 22h9" stroke="var(--papel-alto)" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

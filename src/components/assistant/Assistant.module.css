@@ -16,11 +16,13 @@
   font-size: var(--t-sm);
   padding: 0.6rem 1rem;
   border: 1px solid var(--tinta);
-  border-radius: var(--radio);
-  background: var(--tinta);
-  color: var(--papel);
+  
+  background: var(--neon);
+  color: #0d0b14;
   box-shadow: var(--sombra-alzada);
   cursor: pointer;
+  border-radius: 999px;
+  font-weight: 700;
 }
 
 .abrir:hover {
@@ -186,10 +188,12 @@
   font-size: var(--t-sm);
   padding: 0.35rem 0.9rem;
   border: 1px solid var(--tinta);
-  border-radius: var(--radio);
-  background: var(--tinta);
-  color: var(--papel);
+  
+  background: var(--neon);
+  color: #0d0b14;
   cursor: pointer;
+  border-radius: 999px;
+  font-weight: 700;
 }
 
 .enviar:disabled {

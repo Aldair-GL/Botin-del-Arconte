@@ -229,13 +229,14 @@
   display: block;
   padding: var(--e-3);
   border: 0;
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--neon);
+  color: #0d0b14;
   font-family: var(--f-texto);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+  border-radius: 999px;
 }
 
 .boton[aria-disabled="true"] {

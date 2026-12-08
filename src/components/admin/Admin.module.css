@@ -171,11 +171,12 @@
 .boton {
   padding: var(--e-1) var(--e-3);
   border: 1px solid var(--tinta);
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--neon);
+  color: #0d0b14;
   font-size: var(--t-sm);
   font-weight: 700;
   cursor: pointer;
+  border-radius: 999px;
 }
 
 .botonSuave {

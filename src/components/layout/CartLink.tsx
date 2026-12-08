@@ -14,8 +14,8 @@ export async function CartLink({ className }: { className: string }) {
       {units > 0 && (
         <>
           {" "}
-          <span className="precio" aria-hidden="true">
-            ({units})
+          <span className="contador" aria-hidden="true">
+            {units}
           </span>
           <span className="visualmente-oculto">, {units === 1 ? "1 artículo" : `${units} artículos`}</span>
         </>

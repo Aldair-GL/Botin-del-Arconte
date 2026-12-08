@@ -19,14 +19,14 @@ html {
 body {
   min-height: 100dvh;
   background-color: var(--papel);
-  /* grano de papel: dos ruidos baratos en vez de una imagen */
+  /* dos luces de sala al fondo y una rejilla muy tenue, como el suelo de un recreativo */
   background-image:
-    radial-gradient(circle at 20% 10%, light-dark(#ffffff55, #ffffff06) 0, transparent 40%),
-    repeating-linear-gradient(
-      93deg,
-      transparent 0 3px,
-      light-dark(#8a6d3f08, #00000018) 3px 4px
-    );
+    radial-gradient(60rem 40rem at 85% -10%, #b57bff1f, transparent 70%),
+    radial-gradient(50rem 36rem at -10% 30%, #3dd8ff14, transparent 70%),
+    linear-gradient(#ffffff05 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+  background-size: auto, auto, 48px 48px, 48px 48px;
+  background-attachment: fixed;
   color: var(--tinta);
   font-family: var(--f-texto);
   font-size: var(--t-md);
@@ -39,8 +39,9 @@ h2,
 h3,
 h4 {
   font-family: var(--f-titular);
-  font-weight: 400;
-  line-height: 1.1;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -61,7 +62,7 @@ a {
 }
 
 a:hover {
-  text-decoration-color: var(--lampara);
+  text-decoration-color: var(--neon);
 }
 
 button,
@@ -79,8 +80,8 @@ textarea {
 }
 
 ::selection {
-  background: var(--cinta);
-  color: var(--tinta);
+  background: var(--neon-merch-anime);
+  color: #0d0b14;
 }
 
 .visualmente-oculto {
@@ -112,3 +113,64 @@ textarea {
   letter-spacing: -0.02em;
 }
 
+
+/* botones compartidos: uno lleno con luz y otro de contorno */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0.8em 1.35em;
+  border: 0;
+  border-radius: 999px;
+  background: var(--neon);
+  color: #0d0b14;
+  font-family: var(--f-titular);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0 0 0 transparent, 0 8px 24px -8px color-mix(in srgb, var(--neon) 80%, transparent);
+  transition: translate var(--dur-rapida) var(--curva), box-shadow var(--dur-media) var(--curva);
+}
+
+.boton:hover {
+  translate: 0 -2px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 30%, transparent), 0 12px 30px -8px var(--neon);
+}
+
+.boton-hueco {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.75em 1.3em;
+  border: 1.5px solid color-mix(in srgb, var(--tinta) 40%, transparent);
+  border-radius: 999px;
+  color: var(--tinta);
+  font-family: var(--f-titular);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: border-color var(--dur-rapida), background var(--dur-rapida);
+}
+
+.boton-hueco:hover {
+  border-color: var(--neon);
+  background: color-mix(in srgb, var(--neon) 12%, transparent);
+}
+
+/* burbuja con un número (unidades en el carrito) */
+.contador {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.45em;
+  height: 1.45em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: var(--neon-merch-anime);
+  color: #0d0b14;
+  font-family: var(--f-numeros);
+  font-size: 0.75em;
+  font-weight: 700;
+}

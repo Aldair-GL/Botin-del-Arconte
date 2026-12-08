@@ -1,6 +1,10 @@
 .cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 40;
   border-bottom: 1px solid var(--linea);
-  background: color-mix(in srgb, var(--papel-hondo) 60%, var(--papel));
+  background: color-mix(in srgb, var(--papel) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
 }
 
 .fila {
@@ -20,7 +24,6 @@
   .fila {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: "marca buscador carrito";
-    padding-top: var(--e-4);
   }
 }
 
@@ -28,47 +31,70 @@
   grid-area: marca;
   display: inline-flex;
   align-items: center;
-  gap: var(--e-2);
-  font-family: var(--f-titular);
-  font-size: var(--t-lg);
-  line-height: 1;
+  gap: 0.6rem;
   text-decoration: none;
 }
 
-.marca em {
-  font-style: italic;
-  font-size: 0.8em;
+.marcaTexto {
+  display: grid;
+  font-family: var(--f-titular);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.marcaTexto em {
+  font-style: normal;
+  font-size: 0.62em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   color: var(--tinta-suave);
 }
 
 .sello {
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 2.4rem;
+  height: 2.4rem;
   flex: none;
-  rotate: -8deg;
-  transition: rotate var(--dur-media) var(--curva);
+  filter: drop-shadow(0 0 10px #b57bff88);
+  transition: rotate 500ms var(--rebote);
 }
 
 .marca:hover .sello {
-  rotate: 4deg;
+  rotate: 60deg;
 }
 
 .buscador {
   grid-area: buscador;
   display: flex;
-  max-width: 34rem;
+  align-items: center;
+  max-width: 36rem;
   width: 100%;
   justify-self: center;
+  padding: 0.25rem;
+  border: 1px solid var(--linea-viva);
+  border-radius: 999px;
+  background: var(--papel-alto);
+  transition: border-color var(--dur-rapida), box-shadow var(--dur-rapida);
+}
+
+.buscador:focus-within {
+  border-color: var(--neon-cartas);
+  box-shadow: 0 0 0 3px #b57bff33;
 }
 
 .buscador input {
   flex: 1;
   min-width: 0;
-  padding: var(--e-2) var(--e-3);
-  border: 1px solid var(--linea);
-  border-right: 0;
-  background: var(--papel-alto);
-  border-radius: var(--radio) 0 0 var(--radio);
+  padding: 0.45rem 0.9rem;
+  border: 0;
+  background: transparent;
+}
+
+.buscador input:focus-visible {
+  box-shadow: none;
+  outline: none;
 }
 
 .buscador input::placeholder {
@@ -76,11 +102,13 @@
 }
 
 .buscador button {
-  padding: var(--e-2) var(--e-3);
-  border: 1px solid var(--tinta);
-  background: var(--tinta);
-  color: var(--papel);
-  border-radius: 0 var(--radio) var(--radio) 0;
+  padding: 0.45rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--neon-cartas);
+  color: #0d0b14;
+  font-weight: 700;
+  font-size: var(--t-sm);
   cursor: pointer;
 }
 
@@ -98,22 +126,33 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-decoration: none;
+  color: var(--tinta-suave);
+}
+
+.cuenta:hover {
+  color: var(--tinta);
 }
 
 .carrito {
-  padding: var(--e-1) var(--e-3);
-  border: 1.5px solid var(--tinta);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: #0d0b14;
   font-weight: 700;
   font-size: var(--t-sm);
   text-decoration: none;
+  transition: translate var(--dur-rapida) var(--curva);
 }
 
 .carrito:hover {
-  background: var(--tinta);
-  color: var(--papel);
+  translate: 0 -1px;
 }
 
-/* pestañas de archivador */
+/* secciones: cada pestaña con su luz */
 .pestanas {
   max-width: var(--ancho);
   margin-inline: auto;
@@ -124,28 +163,38 @@
 
 .pestanas ul {
   display: flex;
-  gap: var(--e-1);
-  padding: var(--e-2) 0 0;
+  gap: 0.4rem;
+  padding: 0.2rem 0 0.7rem;
   margin: 0;
   list-style: none;
 }
 
 .pestanas a {
-  display: block;
-  padding: var(--e-2) var(--e-3) var(--e-1);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.38rem 0.85rem;
   border: 1px solid var(--linea);
-  border-bottom: 0;
-  border-radius: 6px 6px 0 0;
-  background: var(--papel);
+  border-radius: 999px;
   font-size: var(--t-sm);
   white-space: nowrap;
   text-decoration: none;
-  translate: 0 3px;
-  transition: translate var(--dur-rapida) var(--curva);
+  color: var(--tinta-suave);
+  transition: border-color var(--dur-rapida), color var(--dur-rapida), background var(--dur-rapida);
+}
+
+.pestanas a::before {
+  content: "";
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
 }
 
 .pestanas a:hover,
 .pestanas a:focus-visible {
-  translate: 0 0;
-  background: var(--papel-alto);
+  border-color: var(--neon);
+  color: var(--tinta);
+  background: color-mix(in srgb, var(--neon) 12%, transparent);
 }

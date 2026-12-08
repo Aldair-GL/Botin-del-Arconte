@@ -93,10 +93,11 @@
   justify-self: start;
   padding: var(--e-3) var(--e-5);
   border: 0;
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--neon);
+  color: #0d0b14;
   font-weight: 700;
   cursor: pointer;
+  border-radius: 999px;
 }
 
 .confirmar:disabled {
