@@ -48,7 +48,7 @@ async function Ficha({ slug: slugPromise }: { slug: Promise<string> }) {
   return (
     <>
       <JsonLd data={productJsonLd(product, env().NEXT_PUBLIC_SITE_URL)} />
-      <article className={styles.ficha}>
+      <article className={styles.ficha} data-seccion={product.parentCategory?.slug ?? product.categorySlug}>
         <div className={styles.galeria}>
           <Gallery images={product.images} rarity={product.rarity} />
         </div>

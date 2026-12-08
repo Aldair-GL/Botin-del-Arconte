@@ -3,7 +3,8 @@
   gap: var(--e-4);
   padding: var(--e-4);
   border: 1px solid var(--linea);
-  background: var(--papel-alto);
+  border-radius: var(--radio-g);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--neon) 10%, var(--papel-alto)), var(--papel-alto) 55%);
 }
 
 .variantes {
@@ -44,7 +45,8 @@
 .opcion span {
   display: inline-block;
   padding: var(--e-2) var(--e-3);
-  border: 1.5px solid var(--linea);
+  border: 1.5px solid var(--linea-viva);
+  border-radius: 12px;
   background: var(--papel);
   font-size: var(--t-sm);
   transition: border-color var(--dur-rapida), background var(--dur-rapida);
@@ -55,8 +57,8 @@
 }
 
 .opcion input:checked + span {
-  border-color: var(--tinta);
-  background: var(--etiqueta-fondo);
+  border-color: var(--neon);
+  background: color-mix(in srgb, var(--neon) 18%, var(--papel));
   font-weight: 700;
 }
 
@@ -84,26 +86,31 @@
 
 .comprar,
 .reservar {
-  padding: var(--e-3) var(--e-5);
-  border: 2px solid var(--tinta);
+  padding: 0.85em 1.8em;
+  border: 2px solid var(--neon);
+  border-radius: 999px;
+  font-family: var(--f-titular);
+  font-size: var(--t-sm);
   font-weight: 700;
   cursor: pointer;
   transition: translate var(--dur-rapida) var(--curva), box-shadow var(--dur-rapida);
 }
 
 .comprar {
-  background: var(--tinta);
-  color: var(--papel);
+  background: var(--neon);
+  color: #0d0b14;
+  box-shadow: 0 10px 28px -10px var(--neon);
 }
 
 .reservar {
   background: transparent;
+  color: var(--tinta);
 }
 
 .comprar:hover,
 .reservar:hover {
   translate: 0 -2px;
-  box-shadow: 0 3px 0 var(--kraft);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--neon) 25%, transparent), 0 12px 30px -8px var(--neon);
 }
 
 .agotado {

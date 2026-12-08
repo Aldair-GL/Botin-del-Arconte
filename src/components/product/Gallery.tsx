@@ -17,7 +17,7 @@ export function Gallery({ images, rarity }: Props) {
   return (
     <div className={styles.galeria} data-rarity={rarity}>
       <div className={styles.principal}>
-        <Image src={image.src} alt={image.alt} width={400} height={500} unoptimized priority />
+        <Image src={image.src} alt={image.alt} width={400} height={500} unoptimized preload />
       </div>
       {images.length > 1 && (
         <ul role="list" className={styles.miniaturas} aria-label="Elegir imagen">

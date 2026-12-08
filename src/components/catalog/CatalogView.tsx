@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { seccion } from "@/lib/secciones";
 import { getCategoryTree, getFilterOptions, listCatalog } from "@/server/services/catalog";
 import {
   catalogQueryToSearchParams,
@@ -71,9 +73,12 @@ export async function CatalogView(props: Props) {
       ? `Lo que hemos encontrado buscando «${query.q}».`
       : "Todo lo que hay en las estanterías y lo que viene de camino.");
 
+  const foto = seccion(page.category?.slug ?? null).foto;
+
   return (
-    <div className={styles.vista}>
+    <div className={styles.vista} data-seccion={page.category?.slug}>
       <header className={styles.cabecera}>
+        <Image src={foto} alt="" fill preload quality={50} sizes="(min-width: 80rem) 80rem, 100vw" className={styles.cabeceraFoto} />
         {page.category && (
           <nav aria-label="Migas de pan" className={styles.migas}>
             <Link href="/tienda">Tienda</Link> <span aria-hidden="true">/</span>{" "}

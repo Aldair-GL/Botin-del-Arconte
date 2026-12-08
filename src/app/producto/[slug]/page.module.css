@@ -22,7 +22,7 @@
 
   .galeria {
     position: sticky;
-    top: var(--e-4);
+    top: 11rem;
   }
 }
 
@@ -50,12 +50,13 @@
 }
 
 .universo a {
-  color: var(--sello);
+  color: var(--neon);
   text-decoration: none;
 }
 
 .info h1 {
-  font-size: var(--t-xxl);
+  font-size: var(--t-xl);
+  font-weight: 800;
   margin-top: calc(var(--e-3) * -1);
 }
 
@@ -90,20 +91,25 @@
 
 .etiquetas a {
   display: inline-block;
-  padding: 0.2em 0.6em 0.2em 0.9em;
-  background: var(--etiqueta-fondo);
+  padding: 0.25em 0.75em;
+  border: 1px solid var(--linea-viva);
+  border-radius: 999px;
   color: var(--tinta);
   font-size: var(--t-xs);
   text-decoration: none;
-  clip-path: polygon(0.45em 0, 100% 0, 100% 100%, 0.45em 100%, 0 50%);
+}
+
+.etiquetas a:hover {
+  border-color: var(--neon);
 }
 
 .universoCaja {
   display: grid;
   gap: var(--e-1);
   padding: var(--e-3) var(--e-4);
-  border-left: 4px solid var(--kraft);
-  background: var(--papel-hondo);
+  border-left: 4px solid var(--neon);
+  border-radius: var(--radio);
+  background: var(--papel-alto);
   font-size: var(--t-sm);
 }
 
@@ -146,7 +152,8 @@
   gap: var(--e-2);
   align-content: start;
   padding: var(--e-4);
-  border-top: 2px solid var(--tinta);
+  border-radius: var(--radio-g);
+  border-top: 3px solid var(--neon);
   background: var(--papel-alto);
 }
 

@@ -7,10 +7,14 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  padding: var(--e-2);
+  padding: 0.5rem;
+  border-radius: 24px;
   background: var(--papel-alto);
-  box-shadow: var(--sombra-alzada);
-  rotate: -0.6deg;
+  box-shadow: var(--sombra-alzada), 0 0 0 1px var(--linea), 0 0 80px -30px var(--neon);
+}
+
+.principal img {
+  border-radius: 18px;
 }
 
 .principal img {
@@ -19,20 +23,22 @@
 }
 
 .galeria[data-rarity="rare"] .principal {
-  outline: 1px solid var(--rareza-rara);
-  outline-offset: -6px;
+  box-shadow: var(--sombra-alzada), 0 0 0 1.5px var(--rareza-rara), 0 0 80px -30px var(--rareza-rara);
 }
 
 .galeria[data-rarity="epic"] .principal {
-  outline: 3px double var(--rareza-epica);
-  outline-offset: -7px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--papel-alto), var(--papel-alto)) padding-box,
+    var(--holo) border-box;
 }
 
 /* en la ficha el foil se mueve solo, despacio */
 .galeria[data-rarity="epic"] .principal::after {
   content: "";
   position: absolute;
-  inset: var(--e-2);
+  inset: 0.5rem;
+  border-radius: 18px;
   background: linear-gradient(
     115deg,
     transparent 30%,
@@ -73,7 +79,9 @@
 
 .miniaturas button {
   padding: 3px;
-  border: 1px solid var(--linea);
+  border: 1.5px solid var(--linea);
+  border-radius: 12px;
+  overflow: hidden;
   background: var(--papel-alto);
   cursor: pointer;
   opacity: 0.65;
@@ -83,7 +91,7 @@
 .miniaturas button[aria-pressed="true"],
 .miniaturas button:hover {
   opacity: 1;
-  border-color: var(--tinta);
+  border-color: var(--neon);
 }
 
 .miniaturas img {

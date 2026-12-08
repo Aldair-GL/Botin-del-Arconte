@@ -1,6 +1,7 @@
 .panel {
   align-self: start;
   border: 1px solid var(--linea);
+  border-radius: var(--radio-g);
   background: var(--papel-alto);
 }
 
@@ -19,8 +20,9 @@
 @media (min-width: 56rem) {
   .panel {
     position: sticky;
-    top: var(--e-3);
-    max-height: calc(100dvh - var(--e-5));
+    /* por debajo de la cabecera, que también es fija */
+    top: 10.5rem;
+    max-height: calc(100dvh - 11.5rem);
     overflow-y: auto;
   }
 
@@ -83,7 +85,7 @@
 }
 
 .opcion input {
-  accent-color: var(--tinta);
+  accent-color: var(--neon);
   width: 1.05rem;
   height: 1.05rem;
 }
@@ -126,17 +128,21 @@
 
 .etiqueta span {
   display: inline-block;
-  padding: 0.2em 0.6em 0.2em 0.9em;
-  border: 1px solid var(--linea);
+  padding: 0.25em 0.75em;
+  border: 1px solid var(--linea-viva);
+  border-radius: 999px;
   background: var(--papel);
   font-size: var(--t-xs);
-  clip-path: polygon(0.45em 0, 100% 0, 100% 100%, 0.45em 100%, 0 50%);
-  transition: background var(--dur-rapida);
+  transition: background var(--dur-rapida), border-color var(--dur-rapida);
+}
+
+.etiqueta:hover span {
+  border-color: var(--neon);
 }
 
 .etiqueta input:checked + span {
-  background: var(--etiqueta-fondo);
-  border-color: var(--etiqueta);
+  background: color-mix(in srgb, var(--neon) 22%, var(--papel));
+  border-color: var(--neon);
   color: var(--tinta);
   font-weight: 700;
 }
@@ -156,9 +162,11 @@
 }
 
 .acciones button {
-  padding: var(--e-2) var(--e-4);
+  padding: 0.55em 1.2em;
   border: 0;
-  background: var(--tinta);
-  color: var(--papel);
+  border-radius: 999px;
+  background: var(--neon);
+  color: #0d0b14;
+  font-weight: 700;
   cursor: pointer;
 }
