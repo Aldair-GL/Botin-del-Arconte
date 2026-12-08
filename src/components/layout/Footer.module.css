@@ -22,14 +22,25 @@
   gap: var(--e-5);
   max-width: var(--ancho);
   margin-inline: auto;
-  padding: var(--e-6) var(--e-4);
+  padding: var(--e-6) var(--e-4) var(--e-5);
 }
 
 @media (min-width: 52rem) {
   .dentro {
-    grid-template-columns: 1.4fr 1fr 1.6fr;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 72rem) {
+  .dentro {
+    grid-template-columns: 1.1fr 1.8fr 1.2fr;
     align-items: start;
   }
+}
+
+.marca {
+  display: grid;
+  gap: var(--e-4);
 }
 
 .firma {
@@ -37,6 +48,43 @@
   font-size: var(--t-lg);
   font-weight: 700;
   line-height: 1.2;
+}
+
+.ventajas {
+  display: grid;
+  gap: var(--e-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: var(--tinta-suave);
+}
+
+.ventajas li::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--etiqueta);
+  box-shadow: 0 0 8px var(--etiqueta);
+  vertical-align: 0.1em;
+}
+
+.columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--e-4);
+}
+
+.titulo {
+  margin-bottom: var(--e-3);
+  font-family: var(--f-numeros);
+  font-size: var(--t-xs);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-tenue);
 }
 
 .enlaces {
@@ -47,18 +95,17 @@
   list-style: none;
 }
 
-.enlaces a {
+.enlaces a,
+.legal a {
   color: var(--tinta-suave);
   text-decoration: none;
 }
 
-.enlaces a:hover {
+.enlaces a:hover,
+.legal a:hover {
   color: var(--tinta);
-}
-
-.aviso {
-  color: var(--tinta-tenue);
-  font-size: var(--t-xs);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .boletin {
@@ -74,10 +121,35 @@
   font-size: var(--t-md);
 }
 
+.boletin p {
+  color: var(--tinta-suave);
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--e-3);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--linea);
+  color: var(--tinta-tenue);
+  font-size: var(--t-xs);
+}
+
 @media (min-width: 52rem) {
-  .aviso {
+  .legal {
     grid-column: 1 / -1;
-    padding-top: var(--e-4);
-    border-top: 1px solid var(--linea);
   }
+}
+
+.legal p {
+  max-width: 48rem;
+}
+
+.legal ul {
+  display: flex;
+  gap: var(--e-4);
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }

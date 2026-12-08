@@ -248,6 +248,24 @@
   display: grid;
   gap: var(--e-3);
   justify-items: start;
+  max-width: 40rem;
   padding: var(--e-5);
-  border: 1px dashed var(--linea);
+  border-radius: var(--radio-g);
+  border: 1px dashed var(--linea-viva);
+  background: var(--papel-alto);
+  color: var(--tinta-suave);
+}
+
+.vacioTitulo {
+  font-family: var(--f-titular);
+  font-size: var(--t-lg);
+  font-weight: 700;
+  color: var(--tinta);
+}
+
+.vacioAcciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+  margin-top: var(--e-2);
 }

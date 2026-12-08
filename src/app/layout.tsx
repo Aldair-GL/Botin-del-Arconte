@@ -20,9 +20,11 @@ const texto = Atkinson_Hyperlegible_Next({
   adjustFontFallback: false,
 });
 
+// solo para precios y etiquetas: no hace falta que compita con lo primero que se pinta
 const numeros = Martian_Mono({
   variable: "--font-martian",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {

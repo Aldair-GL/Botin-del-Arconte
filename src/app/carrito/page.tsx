@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: "Carrito", robots: { index: false } }
 export default function CarritoPage() {
   return (
     <main id="contenido" className={styles.pagina}>
-      <h1>Tu caja</h1>
+      <h1>Tu carrito</h1>
       <Suspense fallback={<p className={styles.intro}>Contando lo que llevas…</p>}>
         <Contenido />
       </Suspense>
@@ -29,8 +29,16 @@ async function Contenido() {
   if (cart.lines.length === 0) {
     return (
       <div className={styles.vacio}>
-        <p>La caja está vacía. El Arconte te mira con decepción.</p>
-        <Link href="/tienda">Ir a curiosear</Link>
+        <p className={styles.vacioTitulo}>Tu carrito está vacío.</p>
+        <p>El Arconte te mira con decepción. Empieza por lo que acaba de llegar o por tu sección favorita.</p>
+        <div className={styles.vacioAcciones}>
+          <Link href="/tienda?orden=novedades" className="boton">
+            Ver novedades
+          </Link>
+          <Link href="/tienda?disp=reserva" className="boton-hueco">
+            Lo que viene de camino
+          </Link>
+        </div>
       </div>
     );
   }

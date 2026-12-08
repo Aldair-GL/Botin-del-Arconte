@@ -13,7 +13,7 @@
 ![Tests](https://img.shields.io/badge/tests-107%20pasando-4dff9e)
 ![Lighthouse](https://img.shields.io/badge/accesibilidad-100-b57bff)
 
-![Portada de la tienda](docs/capturas/portada.webp)
+![Recorrido por la tienda: la carta de la semana inclinándose con el ratón, la búsqueda que entiende «polila» y la ficha de una carta épica](docs/capturas/demo.gif)
 
 </div>
 
@@ -25,13 +25,15 @@ Una tienda online completa, de las que se pueden usar de verdad: catálogo con b
 
 La quise hacer como me gustaría que fuera la tienda de mi barrio si abriera de madrugada: oscura, con luces de neón, cada sección con su color y las cartas raras brillando cuando pasas el ratón por encima.
 
-| Las secciones | Catálogo con filtros |
+| La portada | Las secciones |
 | --- | --- |
-| ![Secciones](docs/capturas/secciones.webp) | ![Catálogo](docs/capturas/catalogo.webp) |
+| ![Portada](docs/capturas/portada.webp) | ![Secciones](docs/capturas/secciones.webp) |
 
-| Ficha de producto | En el móvil |
+| Catálogo con filtros | Ficha de producto |
 | --- | --- |
-| ![Ficha](docs/capturas/ficha.webp) | <img src="docs/capturas/movil.jpg" alt="Móvil" width="260"> |
+| ![Catálogo](docs/capturas/catalogo.webp) | ![Ficha](docs/capturas/ficha.webp) |
+
+<p align="center"><img src="docs/capturas/movil.jpg" alt="La tienda en el móvil" width="260"></p>
 
 ## Qué puedes hacer en ella
 
@@ -42,6 +44,7 @@ La quise hacer como me gustaría que fuera la tienda de mi barrio si abriera de 
 - **Apuntarte al boletín**, con doble confirmación y baja en un clic.
 - **Tener cuenta si quieres**: historial, lista de deseos y direcciones. Al confirmar el correo se te vinculan los pedidos que hiciste como invitado.
 - **Preguntar al asistente** de la esquina: «¿tenéis figuras por menos de 40 €?» o «¿cómo va mi pedido?».
+- **Leer lo que una tienda de verdad tiene que contar**: envíos y devoluciones, preguntas frecuentes, las tiendas físicas con sus horarios y partidas, y el aviso legal con privacidad y la lista real de cookies (solo técnicas, por eso no hay banner).
 - **Gestionarlo todo desde el panel** (`/admin`): pedidos, reservas, stock por tienda y almacén, precios, suscriptores, correos enviados y conversaciones del asistente.
 
 ## El diseño
@@ -76,7 +79,7 @@ La quise hacer como me gustaría que fuera la tienda de mi barrio si abriera de 
 
 **Cabeceras.** CSP sin orígenes externos (las fuentes van empaquetadas y la IA se llama desde el servidor), `frame-ancestors 'none'`, HSTS y compañía. La CSP lleva `'unsafe-inline'` en scripts: con Cache Components un nonce obligaría a renderizar cada página en cada visita, y lo he preferido así.
 
-**Rendimiento.** Las páginas se sirven con una parte estática prerenderizada y lo dinámico (carrito, cuenta) llega después por streaming. En Lighthouse (móvil, build de producción) la portada, el catálogo y la ficha sacan 88-89 en rendimiento y 100 en accesibilidad, buenas prácticas y SEO. Las fichas llevan datos estructurados de producto (JSON-LD), hay `sitemap.xml` y `robots.txt` deja fuera lo privado.
+**Rendimiento.** Las páginas se sirven con una parte estática prerenderizada y lo dinámico (carrito, cuenta) llega después por streaming. En Lighthouse (móvil, build de producción) la portada, el catálogo y la ficha sacan 87-90 en rendimiento y 100 en accesibilidad, buenas prácticas y SEO. Las fichas llevan datos estructurados de producto (JSON-LD), hay `sitemap.xml` y `robots.txt` deja fuera lo privado.
 
 ## Ejecutarlo en local
 

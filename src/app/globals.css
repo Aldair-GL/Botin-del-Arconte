@@ -17,6 +17,8 @@ html {
 }
 
 body {
+  /* la cinta inclinada de la portada asoma unos píxeles: que no haya scroll lateral */
+  overflow-x: clip;
   min-height: 100dvh;
   background-color: var(--papel);
   /* dos luces de sala al fondo y una rejilla muy tenue, como el suelo de un recreativo */

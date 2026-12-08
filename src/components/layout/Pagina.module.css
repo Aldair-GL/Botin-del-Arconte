@@ -1,0 +1,374 @@
+/* Páginas de texto: ayuda, tiendas, legal y las de error */
+
+.pagina {
+  display: grid;
+  gap: var(--e-5);
+  max-width: var(--ancho);
+  margin-inline: auto;
+  padding: var(--e-5) var(--e-4) 0;
+}
+
+.cabecera {
+  display: grid;
+  gap: var(--e-3);
+  max-width: 48rem;
+}
+
+.antetitulo {
+  font-family: var(--f-numeros);
+  font-size: var(--t-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--neon);
+}
+
+.cabecera h1 {
+  font-size: var(--t-xxl);
+  line-height: 1;
+}
+
+.entradilla {
+  font-size: var(--t-lg);
+  color: var(--tinta-suave);
+  line-height: 1.45;
+}
+
+/* índice de la página */
+.indice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.indice a {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--papel-alto);
+  box-shadow: 0 0 0 1px var(--linea);
+  color: var(--tinta-suave);
+  font-size: var(--t-sm);
+  text-decoration: none;
+  transition: color var(--dur-rapida), box-shadow var(--dur-rapida);
+}
+
+.indice a:hover {
+  color: var(--tinta);
+  box-shadow: 0 0 0 1px var(--neon);
+}
+
+.columnas {
+  display: grid;
+  gap: var(--e-5);
+  align-items: start;
+}
+
+@media (min-width: 60rem) {
+  .columnas {
+    grid-template-columns: 1fr 22rem;
+  }
+}
+
+.texto {
+  display: grid;
+  gap: var(--e-5);
+  max-width: 48rem;
+}
+
+.seccion {
+  display: grid;
+  gap: var(--e-3);
+  scroll-margin-top: 11rem;
+}
+
+.seccion h2 {
+  font-size: var(--t-xl);
+}
+
+.seccion h3 {
+  font-size: var(--t-md);
+  margin-top: var(--e-2);
+}
+
+.seccion p,
+.seccion li {
+  color: var(--tinta-suave);
+  line-height: 1.6;
+}
+
+.seccion ul {
+  display: grid;
+  gap: var(--e-2);
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+.seccion strong {
+  color: var(--tinta);
+}
+
+.seccion a {
+  color: var(--tinta);
+  text-decoration-color: var(--neon);
+  text-underline-offset: 3px;
+}
+
+/* tarjetas de datos: cifras, horarios, avisos */
+.tarjeta {
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-4);
+  border-radius: var(--radio-g);
+  background: var(--papel-alto);
+  box-shadow: 0 0 0 1px var(--linea);
+}
+
+.tarjeta h2,
+.tarjeta h3 {
+  font-size: var(--t-md);
+}
+
+.tarjeta p,
+.tarjeta li {
+  color: var(--tinta-suave);
+  font-size: var(--t-sm);
+  line-height: 1.5;
+}
+
+.lateral {
+  display: grid;
+  gap: var(--e-4);
+}
+
+@media (min-width: 60rem) {
+  .lateral {
+    position: sticky;
+    top: 11rem;
+  }
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--e-3);
+}
+
+.cifra {
+  display: grid;
+  gap: var(--e-1);
+  padding: var(--e-4);
+  border-radius: var(--radio-g);
+  background:
+    radial-gradient(14rem 8rem at 0% 0%, color-mix(in srgb, var(--neon) 18%, transparent), transparent 70%),
+    var(--papel-alto);
+  box-shadow: 0 0 0 1px var(--linea);
+}
+
+.cifra b {
+  font-family: var(--f-titular);
+  font-size: var(--t-xl);
+  color: var(--neon);
+  line-height: 1.1;
+}
+
+.cifra span {
+  color: var(--tinta-suave);
+  font-size: var(--t-sm);
+}
+
+/* preguntas frecuentes */
+.preguntas {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.preguntas details {
+  border-radius: var(--radio);
+  background: var(--papel-alto);
+  box-shadow: 0 0 0 1px var(--linea);
+}
+
+.preguntas summary {
+  cursor: pointer;
+  padding: var(--e-3) var(--e-4);
+  font-weight: 700;
+  list-style: none;
+}
+
+.preguntas summary::-webkit-details-marker {
+  display: none;
+}
+
+.preguntas summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.2em;
+  color: var(--neon);
+  font-family: var(--f-numeros);
+  transition: transform var(--dur-rapida);
+}
+
+.preguntas details[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.preguntas details p {
+  padding: 0 var(--e-4) var(--e-4) calc(var(--e-4) + 1.2em);
+  margin: 0;
+}
+
+.tablaCaja {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-sm);
+}
+
+.tabla th,
+.tabla td {
+  padding: var(--e-2) var(--e-3);
+  border-bottom: 1px solid var(--linea);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla th {
+  color: var(--tinta);
+  font-weight: 700;
+}
+
+.tabla td {
+  color: var(--tinta-suave);
+}
+
+.tabla code {
+  font-family: var(--f-numeros);
+  color: var(--tinta);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-3);
+}
+
+/* tiendas físicas */
+.tiendas {
+  display: grid;
+  gap: var(--e-4);
+}
+
+@media (min-width: 52rem) {
+  .tiendas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.tienda {
+  overflow: hidden;
+  display: grid;
+  border-radius: var(--radio-g);
+  background: var(--papel-alto);
+  box-shadow: 0 0 0 1px var(--linea);
+}
+
+.tiendaFoto {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.tiendaFoto img {
+  object-fit: cover;
+}
+
+.tiendaFoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, var(--papel-alto));
+}
+
+.tiendaDatos {
+  display: grid;
+  gap: var(--e-3);
+  padding: var(--e-4);
+}
+
+.tiendaDatos h2 {
+  font-size: var(--t-lg);
+}
+
+.tiendaDatos dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--e-1) var(--e-3);
+  margin: 0;
+  font-size: var(--t-sm);
+}
+
+.tiendaDatos dt {
+  color: var(--tinta-tenue);
+}
+
+.tiendaDatos dd {
+  margin: 0;
+  color: var(--tinta-suave);
+}
+
+/* 404 y error */
+.error {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-4);
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: var(--e-6) var(--e-4) 0;
+  text-align: center;
+}
+
+.error h1 {
+  font-size: var(--t-xxl);
+  line-height: 1;
+}
+
+.error p {
+  color: var(--tinta-suave);
+  font-size: var(--t-lg);
+  line-height: 1.45;
+}
+
+.dado {
+  width: 9rem;
+  height: 9rem;
+  filter: drop-shadow(0 0 28px color-mix(in srgb, var(--neon) 55%, transparent));
+  animation: rodar 1.2s var(--rebote) both;
+}
+
+@keyframes rodar {
+  from {
+    transform: rotate(-200deg) scale(0.4);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dado {
+    animation: none;
+  }
+}
+
+.atajos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--e-2);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
